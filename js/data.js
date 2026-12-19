@@ -37,4 +37,4 @@ const countOf = (result, boss, item) => result.counts[boss.name + '|' + item] ||
 const petCounts = (result, pet) => Object.fromEntries(TEAM_KEYS.map(t =>
   [t, BOSSES.filter(b => b.pet === pet).reduce((n, b) => n + countOf(result, b, pet)[t], 0)]));
 const ranked = spot => [...TEAM_KEYS].sort((x, y) => spot.total[y] - spot.total[x] || (y === spot.holder) - (x === spot.holder));
-const gpText = n => n >= 1e8 ? Math.round(n / 1e6) + 'M' : n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'K' : String(n);
+const gpText = n => n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e8 ? Math.round(n / 1e6) + 'M' : n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'K' : String(n);

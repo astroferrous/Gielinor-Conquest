@@ -34,6 +34,16 @@ const BOSSES = [
     "icon": "Hydra's heart.png",
     "gp": 469611,
     "note": "1/3 of Brimstone ring"
+   },
+   {
+    "name": "Hydra tail",
+    "icon": "Hydra tail.png",
+    "gp": 63188
+   },
+   {
+    "name": "Jar of Chemicals",
+    "icon": "Jar of Chemicals.png",
+    "gp": 36742
    }
   ]
  },
@@ -97,19 +107,29 @@ const BOSSES = [
     "name": "Soulflame horn",
     "icon": "Soulflame horn.png",
     "gp": 1359338
+   },
+   {
+    "name": "Oathplate shards",
+    "icon": "Oathplate shards 5.png",
+    "gp": 145692
    }
   ]
  },
  {
   "spot": "kourend",
   "name": "Sarachnis",
-  "video": "",
+  "video": "sarachnis",
   "pet": "Sraracha",
   "drops": [
    {
     "name": "Sarachnis cudgel",
     "icon": "Sarachnis cudgel.png",
     "gp": 73067
+   },
+   {
+    "name": "Jar of Eyes",
+    "icon": "Jar of Eyes.png",
+    "gp": 26598
    }
   ]
  },
@@ -129,13 +149,18 @@ const BOSSES = [
  {
   "spot": "varlamore",
   "name": "Fortis Colosseum",
-  "video": "",
+  "video": "fortis-colosseum",
   "pet": "Smol Heredit",
   "drops": [
    {
     "name": "Tonalztics of Ralos (uncharged)",
     "icon": "Tonalztics of Ralos (uncharged).png",
     "gp": 106348280
+   },
+   {
+    "name": "Uncut onyx",
+    "icon": "Uncut onyx.png",
+    "gp": 2152970
    },
    {
     "name": "Sunfire fanatic chausses",
@@ -186,7 +211,7 @@ const BOSSES = [
  {
   "spot": "varlamore",
   "name": "The Hueycoatl",
-  "video": "",
+  "video": "the-hueycoatl",
   "pet": "Huberte",
   "drops": [
    {
@@ -209,7 +234,7 @@ const BOSSES = [
  {
   "spot": "varlamore",
   "name": "Moons of Peril",
-  "video": "",
+  "video": "moons-of-peril",
   "pet": "",
   "drops": [
    {
@@ -314,6 +339,11 @@ const BOSSES = [
     "gp": 2152970
    },
    {
+    "name": "Jar of Swamp",
+    "icon": "Jar of Swamp.png",
+    "gp": 38698
+   },
+   {
     "name": "Tanzanite mutagen",
     "icon": "Tanzanite mutagen.png",
     "gp": 0,
@@ -376,13 +406,18 @@ const BOSSES = [
  {
   "spot": "tirannwn",
   "name": "Zalcano",
-  "video": "",
+  "video": "zalcano",
   "pet": "Smolcano",
   "drops": [
    {
     "name": "Crystal tool seed",
     "icon": "Crystal tool seed.png",
     "gp": 19590940
+   },
+   {
+    "name": "Uncut onyx",
+    "icon": "Uncut onyx.png",
+    "gp": 2152970
    },
    {
     "name": "Zalcano shard",
@@ -394,7 +429,7 @@ const BOSSES = [
  {
   "spot": "kandarin",
   "name": "Thermonuclear Smoke Devil",
-  "video": "",
+  "video": "thermonuclear-smoke-devil",
   "pet": "Pet Smoke Devil",
   "drops": [
    {
@@ -411,13 +446,18 @@ const BOSSES = [
     "name": "Dragon chainbody",
     "icon": "Dragon chainbody.png",
     "gp": 169392
+   },
+   {
+    "name": "Jar of Smoke",
+    "icon": "Jar of Smoke.png",
+    "gp": 92488
    }
   ]
  },
  {
   "spot": "kandarin",
   "name": "Kraken",
-  "video": "",
+  "video": "kraken",
   "pet": "Pet Kraken",
   "drops": [
    {
@@ -429,6 +469,11 @@ const BOSSES = [
     "name": "Kraken tentacle",
     "icon": "Kraken tentacle.png",
     "gp": 164274
+   },
+   {
+    "name": "Jar of Dirt",
+    "icon": "Jar of Dirt.png",
+    "gp": 39322
    }
   ]
  },
@@ -452,6 +497,11 @@ const BOSSES = [
     "name": "Dragonbone necklace",
     "icon": "Dragonbone necklace.png",
     "gp": 77638
+   },
+   {
+    "name": "Jar of Decay",
+    "icon": "Jar of Decay.png",
+    "gp": 54776
    }
   ]
  },
@@ -506,13 +556,19 @@ const BOSSES = [
     "icon": "Ancient icon.png",
     "gp": 0,
     "note": "no GE price"
+   },
+   {
+    "name": "Charged ice",
+    "icon": "Charged ice.png",
+    "gp": 0,
+    "note": "no GE price"
    }
   ]
  },
  {
   "spot": "fremennik",
   "name": "Dagannoth Rex",
-  "video": "",
+  "video": "dagannoth-rex",
   "pet": "Pet Dagannoth Rex",
   "drops": [
    {
@@ -535,7 +591,7 @@ const BOSSES = [
  {
   "spot": "fremennik",
   "name": "Dagannoth Prime",
-  "video": "",
+  "video": "dagannoth-prime",
   "pet": "Pet Dagannoth Prime",
   "drops": [
    {
@@ -558,7 +614,7 @@ const BOSSES = [
  {
   "spot": "fremennik",
   "name": "Dagannoth Supreme",
-  "video": "",
+  "video": "dagannoth-supreme",
   "pet": "Pet Dagannoth Supreme",
   "drops": [
    {
@@ -581,7 +637,7 @@ const BOSSES = [
  {
   "spot": "asgarnia",
   "name": "Nex",
-  "video": "",
+  "video": "nex",
   "pet": "Nexling",
   "drops": [
    {
@@ -619,7 +675,7 @@ const BOSSES = [
  {
   "spot": "asgarnia",
   "name": "Kree'arra",
-  "video": "",
+  "video": "kreearra",
   "pet": "Pet Kree'arra",
   "drops": [
    {
@@ -641,13 +697,28 @@ const BOSSES = [
     "name": "Armadyl hilt",
     "icon": "Armadyl hilt.png",
     "gp": 6067220
+   },
+   {
+    "name": "Godsword shard 3",
+    "icon": "Godsword shard 3.png",
+    "gp": 152258
+   },
+   {
+    "name": "Godsword shard 2",
+    "icon": "Godsword shard 2.png",
+    "gp": 151150
+   },
+   {
+    "name": "Godsword shard 1",
+    "icon": "Godsword shard 1.png",
+    "gp": 151126
    }
   ]
  },
  {
   "spot": "asgarnia",
   "name": "General Graardor",
-  "video": "",
+  "video": "general-graardor",
   "pet": "Pet General Graardor",
   "drops": [
    {
@@ -669,13 +740,28 @@ const BOSSES = [
     "name": "Bandos boots",
     "icon": "Bandos boots.png",
     "gp": 814765
+   },
+   {
+    "name": "Godsword shard 3",
+    "icon": "Godsword shard 3.png",
+    "gp": 152258
+   },
+   {
+    "name": "Godsword shard 2",
+    "icon": "Godsword shard 2.png",
+    "gp": 151150
+   },
+   {
+    "name": "Godsword shard 1",
+    "icon": "Godsword shard 1.png",
+    "gp": 151126
    }
   ]
  },
  {
   "spot": "asgarnia",
   "name": "Commander Zilyana",
-  "video": "",
+  "video": "commander-zilyana",
   "pet": "Pet Zilyana",
   "drops": [
    {
@@ -687,6 +773,21 @@ const BOSSES = [
     "name": "Saradomin hilt",
     "icon": "Saradomin hilt.png",
     "gp": 22435982
+   },
+   {
+    "name": "Godsword shard 3",
+    "icon": "Godsword shard 3.png",
+    "gp": 152258
+   },
+   {
+    "name": "Godsword shard 2",
+    "icon": "Godsword shard 2.png",
+    "gp": 151150
+   },
+   {
+    "name": "Godsword shard 1",
+    "icon": "Godsword shard 1.png",
+    "gp": 151126
    },
    {
     "name": "Saradomin sword",
@@ -703,7 +804,7 @@ const BOSSES = [
  {
   "spot": "asgarnia",
   "name": "K'ril Tsutsaroth",
-  "video": "",
+  "video": "kril-tsutsaroth",
   "pet": "Pet K'ril Tsutsaroth",
   "drops": [
    {
@@ -722,6 +823,21 @@ const BOSSES = [
     "gp": 678877
    },
    {
+    "name": "Godsword shard 3",
+    "icon": "Godsword shard 3.png",
+    "gp": 152258
+   },
+   {
+    "name": "Godsword shard 2",
+    "icon": "Godsword shard 2.png",
+    "gp": 151150
+   },
+   {
+    "name": "Godsword shard 1",
+    "icon": "Godsword shard 1.png",
+    "gp": 151126
+   },
+   {
     "name": "Steam battlestaff",
     "icon": "Steam battlestaff.png",
     "gp": 34108
@@ -731,7 +847,7 @@ const BOSSES = [
  {
   "spot": "asgarnia",
   "name": "Cerberus",
-  "video": "",
+  "video": "cerberus",
   "pet": "Hellpuppy",
   "drops": [
    {
@@ -753,6 +869,11 @@ const BOSSES = [
     "name": "Pegasian crystal",
     "icon": "Pegasian crystal.png",
     "gp": 71675
+   },
+   {
+    "name": "Jar of Souls",
+    "icon": "Jar of Souls.png",
+    "gp": 43164
    }
   ]
  },
@@ -806,13 +927,19 @@ const BOSSES = [
     "name": "Fire element staff crown",
     "icon": "Fire element staff crown.png",
     "gp": 3151587
+   },
+   {
+    "name": "Giantsoul amulet (uncharged)",
+    "icon": "Giantsoul amulet (uncharged).png",
+    "gp": 0,
+    "note": "no GE price"
    }
   ]
  },
  {
   "spot": "asgarnia",
   "name": "Giant Mole",
-  "video": "",
+  "video": "giant-mole",
   "pet": "Baby Mole",
   "drops": [
    {
@@ -830,7 +957,7 @@ const BOSSES = [
  {
   "spot": "asgarnia",
   "name": "Scurrius",
-  "video": "",
+  "video": "scurrius",
   "pet": "Scurry",
   "drops": [
    {
@@ -844,7 +971,7 @@ const BOSSES = [
  {
   "spot": "wilderness",
   "name": "Corporeal Beast",
-  "video": "",
+  "video": "corporeal-beast",
   "pet": "Pet dark core",
   "drops": [
    {
@@ -868,6 +995,11 @@ const BOSSES = [
     "gp": 772473
    },
    {
+    "name": "Jar of Spirits",
+    "icon": "Jar of Spirits.png",
+    "gp": 135948
+   },
+   {
     "name": "Spirit shield",
     "icon": "Spirit shield.png",
     "gp": 78078
@@ -877,7 +1009,7 @@ const BOSSES = [
  {
   "spot": "wilderness",
   "name": "Callisto and Artio",
-  "video": "",
+  "video": "callisto-and-artio",
   "pet": "Callisto cub",
   "drops": [
    {
@@ -910,7 +1042,7 @@ const BOSSES = [
  {
   "spot": "wilderness",
   "name": "Venenatis and Spindel",
-  "video": "",
+  "video": "venenatis-and-spindel",
   "pet": "Venenatis spiderling",
   "drops": [
    {
@@ -943,7 +1075,7 @@ const BOSSES = [
  {
   "spot": "wilderness",
   "name": "Vet'ion and Calvar'ion",
-  "video": "",
+  "video": "vetion-and-calvarion",
   "pet": "Vet'ion Jr.",
   "drops": [
    {
@@ -976,7 +1108,7 @@ const BOSSES = [
  {
   "spot": "wilderness",
   "name": "Chaos Elemental",
-  "video": "",
+  "video": "chaos-elemental",
   "pet": "Pet chaos elemental",
   "drops": [
    {
@@ -994,7 +1126,7 @@ const BOSSES = [
  {
   "spot": "wilderness",
   "name": "King Black Dragon",
-  "video": "",
+  "video": "king-black-dragon",
   "pet": "Prince Black Dragon",
   "drops": [
    {
@@ -1011,7 +1143,7 @@ const BOSSES = [
  },
  {
   "spot": "morytania",
-  "name": "The Nightmare",
+  "name": "Nightmare and Phosani's",
   "video": "phosanis-nightmare",
   "pet": "Little Nightmare",
   "drops": [
@@ -1054,6 +1186,11 @@ const BOSSES = [
     "name": "Nightmare staff",
     "icon": "Nightmare staff.png",
     "gp": 17570506
+   },
+   {
+    "name": "Jar of Dreams",
+    "icon": "Jar of Dreams.png",
+    "gp": 787420
    }
   ]
  },
@@ -1086,13 +1223,19 @@ const BOSSES = [
     "icon": "Araxyte fang.png",
     "gp": 0,
     "note": "no GE price"
+   },
+   {
+    "name": "Jar of Venom",
+    "icon": "Jar of Venom.png",
+    "gp": 0,
+    "note": "no GE price"
    }
   ]
  },
  {
   "spot": "morytania",
   "name": "Barrows",
-  "video": "",
+  "video": "barrows",
   "pet": "",
   "drops": [
    {
@@ -1229,6 +1372,11 @@ const BOSSES = [
     "gp": 7345132
    },
    {
+    "name": "Jar of Stone",
+    "icon": "Jar of Stone.png",
+    "gp": 712386
+   },
+   {
     "name": "Black tourmaline core",
     "icon": "Black tourmaline core.png",
     "gp": 429337
@@ -1267,9 +1415,19 @@ const BOSSES = [
  {
   "spot": "desert",
   "name": "Kalphite Queen",
-  "video": "",
+  "video": "kalphite-queen",
   "pet": "Kalphite Princess",
   "drops": [
+   {
+    "name": "Jar of Sand",
+    "icon": "Jar of Sand.png",
+    "gp": 616532
+   },
+   {
+    "name": "Dragon pickaxe",
+    "icon": "Dragon pickaxe.png",
+    "gp": 544801
+   },
    {
     "name": "Dragon chainbody",
     "icon": "Dragon chainbody.png",
@@ -1320,7 +1478,7 @@ const BOSSES = [
  {
   "spot": "cox",
   "name": "Chambers of Xeric",
-  "video": "",
+  "video": "chambers-of-xeric",
   "pet": "Olmlet",
   "drops": [
    {
@@ -1388,7 +1546,7 @@ const BOSSES = [
  {
   "spot": "tob",
   "name": "Theatre of Blood",
-  "video": "",
+  "video": "theatre-of-blood",
   "pet": "Lil' Zik",
   "drops": [
    {
@@ -1431,7 +1589,7 @@ const BOSSES = [
  {
   "spot": "toa",
   "name": "Tombs of Amascut",
-  "video": "",
+  "video": "tombs-of-amascut",
   "pet": "Tumeken's guardian",
   "drops": [
    {
@@ -1474,7 +1632,7 @@ const BOSSES = [
  {
   "spot": "tfa",
   "name": "The Fractured Archive",
-  "video": "",
+  "video": "the-fractured-archive",
   "pet": "Orion",
   "drops": [
    {
@@ -1505,6 +1663,324 @@ const BOSSES = [
   ]
  },
  {
+  "spot": "kandarin",
+  "name": "Demonic Gorillas",
+  "video": "demonic-gorillas",
+  "pet": "",
+  "drops": [
+   {
+    "name": "Zenyte shard",
+    "icon": "Zenyte shard.png",
+    "gp": 14691030
+   },
+   {
+    "name": "Heavy frame",
+    "icon": "Heavy frame.png",
+    "gp": 422812
+   },
+   {
+    "name": "Monkey tail",
+    "icon": "Monkey tail.png",
+    "gp": 371116
+   },
+   {
+    "name": "Ballista spring",
+    "icon": "Ballista spring.png",
+    "gp": 28958
+   },
+   {
+    "name": "Ballista limbs",
+    "icon": "Ballista limbs.png",
+    "gp": 28786
+   },
+   {
+    "name": "Light frame",
+    "icon": "Light frame.png",
+    "gp": 27532
+   }
+  ]
+ },
+ {
+  "spot": "kourend",
+  "name": "Skotizo",
+  "video": "skotizo",
+  "pet": "Skotos",
+  "drops": [
+   {
+    "name": "Uncut onyx",
+    "icon": "Uncut onyx.png",
+    "gp": 2152970
+   },
+   {
+    "name": "Jar of Darkness",
+    "icon": "Jar of Darkness.png",
+    "gp": 234630
+   },
+   {
+    "name": "Shield left half",
+    "icon": "Shield left half.png",
+    "gp": 65179
+   },
+   {
+    "name": "Dark claw",
+    "icon": "Dark claw.png",
+    "gp": 0,
+    "note": "no GE price"
+   }
+  ]
+ },
+ {
+  "spot": "kourend",
+  "name": "Wintertodt",
+  "video": "wintertodt",
+  "pet": "Phoenix",
+  "drops": [
+   {
+    "name": "Tome of Fire (empty)",
+    "icon": "Tome of Fire (empty).png",
+    "gp": 1342255
+   },
+   {
+    "name": "Dragon axe",
+    "icon": "Dragon axe.png",
+    "gp": 66224
+   }
+  ]
+ },
+ {
+  "spot": "asgarnia",
+  "name": "Abyssal Sire",
+  "video": "abyssal-sire",
+  "pet": "Abyssal orphan",
+  "drops": [
+   {
+    "name": "Bludgeon claw",
+    "icon": "Bludgeon claw.png",
+    "gp": 3327734,
+    "note": "1/3 of Abyssal bludgeon"
+   },
+   {
+    "name": "Bludgeon spine",
+    "icon": "Bludgeon spine.png",
+    "gp": 3327734,
+    "note": "1/3 of Abyssal bludgeon"
+   },
+   {
+    "name": "Bludgeon axon",
+    "icon": "Bludgeon axon.png",
+    "gp": 3327734,
+    "note": "1/3 of Abyssal bludgeon"
+   },
+   {
+    "name": "Abyssal dagger",
+    "icon": "Abyssal dagger.png",
+    "gp": 940922
+   },
+   {
+    "name": "Abyssal whip",
+    "icon": "Abyssal whip.png",
+    "gp": 777606
+   },
+   {
+    "name": "Jar of Miasma",
+    "icon": "Jar of Miasma.png",
+    "gp": 32700
+   }
+  ]
+ },
+ {
+  "spot": "asgarnia",
+  "name": "Tormented Demons",
+  "video": "tormented-demons",
+  "pet": "",
+  "drops": [
+   {
+    "name": "Tormented synapse",
+    "icon": "Tormented synapse.png",
+    "gp": 32531426
+   },
+   {
+    "name": "Burning claw",
+    "icon": "Burning claw.png",
+    "gp": 1421827
+   }
+  ]
+ },
+ {
+  "spot": "asgarnia",
+  "name": "Bryophyta",
+  "video": "bryophyta",
+  "pet": "",
+  "drops": [
+   {
+    "name": "Bryophyta's essence",
+    "icon": "Bryophyta's essence.png",
+    "gp": 4906032
+   }
+  ]
+ },
+ {
+  "spot": "asgarnia",
+  "name": "Obor",
+  "video": "obor",
+  "pet": "",
+  "drops": [
+   {
+    "name": "Hill giant club",
+    "icon": "Hill giant club.png",
+    "gp": 875848
+   }
+  ]
+ },
+ {
+  "spot": "asgarnia",
+  "name": "Brutus and Demonic Brutus",
+  "video": "demonic-brutus",
+  "pet": "Beef",
+  "drops": [
+   {
+    "name": "Cow slippers",
+    "icon": "Cow slippers (1).png",
+    "gp": 4390
+   }
+  ]
+ },
+ {
+  "spot": "asgarnia",
+  "name": "Deranged Archaeologist",
+  "video": "deranged-archaeologist",
+  "pet": "",
+  "drops": [
+   {
+    "name": "Steel ring",
+    "icon": "Steel ring.png",
+    "gp": 155448
+   }
+  ]
+ },
+ {
+  "spot": "wilderness",
+  "name": "Revenants",
+  "video": "revenants",
+  "pet": "",
+  "drops": [
+   {
+    "name": "Craw's bow (u)",
+    "icon": "Craw's bow (u).png",
+    "gp": 11239358
+   },
+   {
+    "name": "Viggora's chainmace (u)",
+    "icon": "Viggora's chainmace (u).png",
+    "gp": 3117202
+   },
+   {
+    "name": "Thammaron's sceptre (u)",
+    "icon": "Thammaron's sceptre (u).png",
+    "gp": 1679520
+   },
+   {
+    "name": "Amulet of avarice",
+    "icon": "Amulet of avarice.png",
+    "gp": 318489
+   }
+  ]
+ },
+ {
+  "spot": "wilderness",
+  "name": "Scorpia",
+  "video": "scorpia",
+  "pet": "Scorpia's offspring",
+  "drops": [
+   {
+    "name": "Malediction shard 3",
+    "icon": "Malediction shard 3.png",
+    "gp": 233940
+   },
+   {
+    "name": "Odium shard 3",
+    "icon": "Odium shard 3.png",
+    "gp": 220720
+   },
+   {
+    "name": "Dragon 2h sword",
+    "icon": "Dragon 2h sword.png",
+    "gp": 133458
+   }
+  ]
+ },
+ {
+  "spot": "wilderness",
+  "name": "Chaos Fanatic",
+  "video": "chaos-fanatic",
+  "pet": "Pet chaos elemental",
+  "drops": [
+   {
+    "name": "Malediction shard 1",
+    "icon": "Malediction shard 1.png",
+    "gp": 839076
+   },
+   {
+    "name": "Odium shard 1",
+    "icon": "Odium shard 1.png",
+    "gp": 667533
+   }
+  ]
+ },
+ {
+  "spot": "wilderness",
+  "name": "Crazy Archaeologist",
+  "video": "crazy-archaeologist",
+  "pet": "",
+  "drops": [
+   {
+    "name": "Odium shard 2",
+    "icon": "Odium shard 2.png",
+    "gp": 517403
+   },
+   {
+    "name": "Malediction shard 2",
+    "icon": "Malediction shard 2.png",
+    "gp": 435404
+   },
+   {
+    "name": "Fedora",
+    "icon": "Fedora.png",
+    "gp": 965
+   }
+  ]
+ },
+ {
+  "spot": "desert",
+  "name": "Tempoross",
+  "video": "tempoross",
+  "pet": "Tiny tempor",
+  "drops": [
+   {
+    "name": "Dragon harpoon",
+    "icon": "Dragon harpoon.png",
+    "gp": 1819784
+   },
+   {
+    "name": "Tome of Water (empty)",
+    "icon": "Tome of Water (empty).png",
+    "gp": 477267
+   },
+   {
+    "name": "Fish barrel",
+    "icon": "Fish barrel.png",
+    "gp": 0,
+    "note": "no GE price"
+   },
+   {
+    "name": "Tackle box",
+    "icon": "Tackle box.png",
+    "gp": 0,
+    "note": "no GE price"
+   }
+  ]
+ },
+ {
   "spot": "pets",
   "name": "Mad Angel",
   "video": "mad-angel",
@@ -1514,49 +1990,21 @@ const BOSSES = [
  {
   "spot": "pets",
   "name": "Shellbane Gryphon",
-  "video": "",
+  "video": "shellbane-gryphon",
   "pet": "Gull",
   "drops": []
  },
  {
   "spot": "pets",
-  "name": "Abyssal Sire",
-  "video": "",
-  "pet": "Abyssal orphan",
-  "drops": []
- },
- {
-  "spot": "pets",
-  "name": "Chaos Fanatic",
-  "video": "",
-  "pet": "Pet chaos elemental",
-  "drops": []
- },
- {
-  "spot": "pets",
-  "name": "Scorpia",
-  "video": "",
-  "pet": "Scorpia's offspring",
-  "drops": []
- },
- {
-  "spot": "pets",
-  "name": "Skotizo",
-  "video": "",
-  "pet": "Skotos",
-  "drops": []
- },
- {
-  "spot": "pets",
   "name": "TzTok-Jad",
-  "video": "",
+  "video": "tztok-jad",
   "pet": "TzRek-Jad",
   "drops": []
  },
  {
   "spot": "pets",
   "name": "TzKal-Zuk",
-  "video": "",
+  "video": "tzkal-zuk",
   "pet": "Jal-Nib-Rek",
   "drops": []
  }

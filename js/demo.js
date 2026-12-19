@@ -8,7 +8,7 @@ const DEMO_DROPS = [
   ['v', 'General Graardor', 'Bandos tassets'], ['c', 'Cerberus', 'Primordial crystal'],
   ['v', 'Venenatis and Spindel', 'Voidwaker gem'], ['c', 'Callisto and Artio', 'Voidwaker hilt'], ['c', 'Callisto and Artio', 'Claws of Callisto'],
   ['c', 'Chaos Elemental', 'Dragon pickaxe'], ['c', 'Venenatis and Spindel', 'Voidwaker gem'],
-  ['c', 'The Nightmare', 'Nightmare staff'], ['v', 'The Nightmare', "Inquisitor's hauberk"], ['c', 'Barrows', "Dharok's greataxe"],
+  ['c', "Nightmare and Phosani's", 'Nightmare staff'], ['v', "Nightmare and Phosani's", "Inquisitor's hauberk"], ['c', 'Barrows', "Dharok's greataxe"],
   ['v', 'Barrows', "Karil's leathertop"], ['a', 'Araxxor', 'Noxious blade'],
   ['a', 'Kalphite Queen', 'Dragon chainbody'], ['v', 'The Leviathan', 'Venator vestige'],
   ['a', 'Chambers of Xeric', 'Dexterous prayer scroll'], ['c', 'Chambers of Xeric', 'Dragon claws'], ['c', 'Chambers of Xeric', 'Ancestral hat'],

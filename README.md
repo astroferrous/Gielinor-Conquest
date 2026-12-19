@@ -14,6 +14,7 @@ A clan event for Old School RuneScape: teams fight over a map of Gielinor with t
 
 - Teams and dates: `js/config.js`
 - Bosses and drops: `tools/drops.txt`, then run `python tools/prices.py` to fetch prices. Run it once when the event starts, so prices stay locked.
+- Boss animations: `assets/bosses`, named in the third column of `tools/drops.txt`
 - Sample drops and KC: `js/demo.js`
 
 Serve the folder to open it, such as with `python -m http.server`.
