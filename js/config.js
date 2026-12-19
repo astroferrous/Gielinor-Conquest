@@ -1,5 +1,5 @@
-// The event: teams, spots on the map and dates.
-const EVENT = { title: 'Gielinor Conquest', day: 9, days: 14 };
+// The event: its name, teams and spots on the map.
+const EVENT = { title: 'Gielinor Conquest' };
 const TEAMS = {
   c: { name: 'Crimson Guard', rgb: [232, 52, 46] },
   a: { name: 'Azure Order', rgb: [48, 140, 255] },

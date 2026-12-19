@@ -78,7 +78,8 @@ function overview() {
         held[t].length ? held[t].map((s, i) => [i > 0 && ', ', h('a', { href: '#' + s.key }, s.name)]) : 'None yet', h('small', {}, plural(sets[t], 'full set')))),
       h('p', { class: 'note' }, `Out of ${SPOTS.length}: ten regions and four raids. A full set is one Jad, one Zuk and one Sol.`),
       held[x].length === held[y].length && h('p', { class: 'tie' }, `Tied at ${held[x].length}: `, short(x),
-        sets[x] !== sets[y] ? ` leads, ${plural(sets[x], 'full set')} to ${sets[y]}` : ' leads on total GP')),
+        sets[x] !== sets[y] ? ` leads, ${plural(sets[x], 'full set')} to ${sets[y]}` : ' leads on total GP'),
+      h('a', { class: 'button', href: `#${SPOTS[0].key}/bosses` }, 'View Boss List')),
     h('section', { class: 'card' }, h('h2', {}, 'Closest fights'),
       fights.map(f => h('p', {}, h('a', { href: '#' + f.s.key }, f.s.name), ': ', short(f.first), ` leads by ${gpText(f.gap)}`))),
     h('section', { class: 'card' }, h('h2', {}, 'Latest drops'),
@@ -101,7 +102,7 @@ function spotPanel(spot, inBosses) {
     ranks(order, t => amount(spot, total[t]), t => total[t] / Math.max(1, total[first])),
     h('p', { class: 'note' }, spot.pets ? 'Pets from any boss, duplicates included.' : 'Total GP gained from uniques.',
       holder && (gap ? ` ${TEAMS[second].name} is ${amount(spot, gap)} behind.` : ` ${TEAMS[second].name} is level, but got there second.`)),
-    h('a', { class: 'button', href: '#' + spot.key + (inBosses ? '' : '/bosses') }, inBosses ? 'Back to Map' : spot.pets ? 'Show Pet List' : 'Show Boss List'));
+    h('a', { class: 'button', href: '#' + spot.key + (inBosses ? '' : '/bosses') }, inBosses ? 'Back to Map' : spot.pets ? 'View Pet List' : 'View Boss List'));
 }
 function challengePanel(c) {
   const have = kc[c.key], order = [...TEAM_KEYS].sort((x, y) => have[y] - have[x]);
@@ -136,6 +137,8 @@ function bossView(spot, id) {
     TEAM_KEYS.map(t => h('td', { class: `n ${t} ${counts[t] ? '' : 'zero'}` }, counts[t],
       testing && h('button', { 'aria-label': `Add ${name} for ${TEAMS[t].name}`, 'data-add': name + '|' + t, onclick: () => { drops.push([t, boss.name, name]); update(); } }, '+'))));
   return h('section', { class: 'bosses' },
+    h('nav', { class: 'spots', 'aria-label': 'Regions and raids' }, SPOTS.map(s => h('a', { href: `#${s.key}/bosses`, class: `${result.spots[s.key].holder || 'open'} ${s.raid ? 'raid' : ''}`, title: s.full, 'aria-current': s === spot ? 'true' : null },
+      h('img', { src: `assets/banners/${s.raid ? 'raid' : s.key}.png`, alt: '' }), s.name))),
     h('h2', { class: 'bosses-title' }, `${title(spot)} ${spot.pets ? 'Pets' : spot.raid ? 'Uniques' : 'Bosses'}`),
     h('nav', { class: 'list', 'aria-label': 'Bosses' }, list.map(b => h('a', { href: `#${spot.key}/bosses/${slug(b.name)}`, 'aria-current': b === boss ? 'true' : null },
       h('span', {}, b.name), h('span', { class: 'sum' }, worth(b) ? spot.pets ? worth(b) : gpText(worth(b)) : '-')))),
@@ -156,14 +159,13 @@ function update() { result = score(drops, kc); render(); }
 function render() {
   const [key, page, id] = location.hash.slice(1).split('/'), spot = spotBy(key), challenge = CHALLENGES.find(c => c.key === key), inBosses = !!spot && page === 'bosses';
   // Redrawing loses the keyboard focus and the list's scroll, so note them and put them back.
-  const on = document.activeElement, add = on?.dataset?.add, where = ['.list', '.button', '.tools'].find(c => on?.closest?.(c)), scroll = document.querySelector('.list')?.scrollTop;
+  const on = document.activeElement, add = on?.dataset?.add, where = ['.list', '.spots', '.button', '.tools'].find(c => on?.closest?.(c)), scroll = document.querySelector('.list')?.scrollTop;
   if (inBosses) light(null);
   root.replaceChildren(
     h('header', { class: 'top' },
-      h('div', {}, h('h1', {}, h('a', { href: '#' }, EVENT.title)), h('p', {}, 'Hold the most of ten regions and four raids. Jad, Zuk and Sol break ties.')),
-      h('div', { class: 'when' }, h('span', {}, 'Day ', h('b', {}, EVENT.day), ` of ${EVENT.days}`),
-        h('span', { class: 'tools' }, testing && drops.length > DEMO_DROPS.length && h('button', { onclick: () => { drops.pop(); update(); } }, 'Undo'),
-          h('button', { class: 'toggle', 'aria-pressed': String(testing), onclick: () => { testing = !testing; render(); } }, 'Test drops')))),
+      h('h1', {}, h('a', { href: '#' }, EVENT.title)),
+      h('div', { class: 'tools' }, testing && drops.length > DEMO_DROPS.length && h('button', { onclick: () => { drops.pop(); update(); } }, 'Undo'),
+          h('button', { class: 'toggle', 'aria-pressed': String(testing), onclick: () => { testing = !testing; render(); } }, 'Test drops'))),
     h('main', { class: inBosses ? 'in-bosses' : null }, inBosses ? bossView(spot, id) : mapView(key),
       h('aside', {}, spot ? spotPanel(spot, inBosses) : challenge ? challengePanel(challenge) : overview())),
     h('footer', {}, testing && 'Testing is on: open a boss and use + to add a drop. Nothing is saved. ',
@@ -171,8 +173,11 @@ function render() {
   document.title = (spot || challenge ? title(spot || challenge) + ' · ' : '') + EVENT.title;
   const list = document.querySelector('.list'), current = list?.querySelector('[aria-current]');
   if (list) { if (scroll != null) list.scrollTop = scroll; else list.scrollTop = current.offsetTop - list.offsetTop - 80; }
+  // On a phone the regions are one sliding row, so bring the chosen one into it.
+  const tabs = document.querySelector('.spots'), tab = tabs?.querySelector('[aria-current]');
+  if (tabs) tabs.scrollLeft = tab.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - tab.offsetWidth) / 2;
   if (add) [...document.querySelectorAll('[data-add]')].find(b => b.dataset.add === add)?.focus({ preventScroll: true });
-  else if (where) (where === '.list' ? current : document.querySelector(where === '.tools' ? '.toggle' : where))?.focus({ preventScroll: true });
+  else if (where) (where === '.list' ? current : where === '.spots' ? document.querySelector('.spots [aria-current]') : document.querySelector(where === '.tools' ? '.toggle' : where))?.focus({ preventScroll: true });
 }
 addEventListener('hashchange', render);
 render();
