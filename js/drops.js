@@ -56,14 +56,14 @@ const BOSSES = [
    {
     "name": "Ultor vestige",
     "icon": "Ultor vestige.png",
-    "gp": 96824434,
-    "note": "priced as Ultor ring"
+    "gp": 93247217,
+    "note": "from Ultor ring, minus materials"
    },
    {
     "name": "Executioner's axe head",
     "icon": "Executioner's axe head.png",
-    "gp": 76280370,
-    "note": "1/4 of Soulreaper axe"
+    "gp": 76132370,
+    "note": "1/4 of Soulreaper axe, minus materials"
    },
    {
     "name": "Virtus robe top",
@@ -196,15 +196,15 @@ const BOSSES = [
     "gp": 134755205
    },
    {
+    "name": "Mokhaiotl cloth",
+    "icon": "Mokhaiotl cloth.png",
+    "gp": 37078535,
+    "note": "from Confliction gauntlets, minus materials"
+   },
+   {
     "name": "Eye of Ayak (uncharged)",
     "icon": "Eye of Ayak (uncharged).png",
     "gp": 30054512
-   },
-   {
-    "name": "Mokhaiotl cloth",
-    "icon": "Mokhaiotl cloth.png",
-    "gp": 0,
-    "note": "no GE price"
    }
   ]
  },
@@ -514,8 +514,8 @@ const BOSSES = [
    {
     "name": "Eye of the Duke",
     "icon": "Eye of the Duke.png",
-    "gp": 76280370,
-    "note": "1/4 of Soulreaper axe"
+    "gp": 76132370,
+    "note": "1/4 of Soulreaper axe, minus materials"
    },
    {
     "name": "Virtus robe top",
@@ -525,8 +525,8 @@ const BOSSES = [
    {
     "name": "Magus vestige",
     "icon": "Magus vestige.png",
-    "gp": 21598054,
-    "note": "priced as Magus ring"
+    "gp": 20727899,
+    "note": "from Magus ring, minus materials"
    },
    {
     "name": "Virtus robe bottom",
@@ -554,8 +554,8 @@ const BOSSES = [
    {
     "name": "Ancient icon",
     "icon": "Ancient icon.png",
-    "gp": 0,
-    "note": "no GE price"
+    "gp": 60000,
+    "note": "from 5,000 Ancient essence"
    },
    {
     "name": "Charged ice",
@@ -886,8 +886,8 @@ const BOSSES = [
    {
     "name": "Siren's staff",
     "icon": "Siren's staff.png",
-    "gp": 76280370,
-    "note": "1/4 of Soulreaper axe"
+    "gp": 76132370,
+    "note": "1/4 of Soulreaper axe, minus materials"
    },
    {
     "name": "Virtus robe top",
@@ -902,8 +902,8 @@ const BOSSES = [
    {
     "name": "Bellator vestige",
     "icon": "Bellator vestige.png",
-    "gp": 15778798,
-    "note": "priced as Bellator ring"
+    "gp": 15428132,
+    "note": "from Bellator ring, minus materials"
    },
    {
     "name": "Virtus mask",
@@ -1201,6 +1201,12 @@ const BOSSES = [
   "pet": "Nid",
   "drops": [
    {
+    "name": "Araxyte fang",
+    "icon": "Araxyte fang.png",
+    "gp": 27519637,
+    "note": "from Etched araxyte fang"
+   },
+   {
     "name": "Noxious pommel",
     "icon": "Noxious pommel.png",
     "gp": 10110737,
@@ -1217,12 +1223,6 @@ const BOSSES = [
     "icon": "Noxious blade.png",
     "gp": 10110737,
     "note": "1/3 of Noxious halberd"
-   },
-   {
-    "name": "Araxyte fang",
-    "icon": "Araxyte fang.png",
-    "gp": 0,
-    "note": "no GE price"
    },
    {
     "name": "Jar of Venom",
@@ -1400,15 +1400,15 @@ const BOSSES = [
   "pet": "Maggot marquess",
   "drops": [
    {
+    "name": "Elder venator fang",
+    "icon": "Elder venator fang.png",
+    "gp": 93461872,
+    "note": "from Etched elder venator fang"
+   },
+   {
     "name": "Crimson kisten",
     "icon": "Crimson kisten.png",
     "gp": 41063550
-   },
-   {
-    "name": "Elder venator fang",
-    "icon": "Elder venator fang.png",
-    "gp": 0,
-    "note": "no GE price"
    }
   ]
  },
@@ -1449,14 +1449,14 @@ const BOSSES = [
    {
     "name": "Leviathan's lure",
     "icon": "Leviathan's lure.png",
-    "gp": 76280370,
-    "note": "1/4 of Soulreaper axe"
+    "gp": 76132370,
+    "note": "1/4 of Soulreaper axe, minus materials"
    },
    {
     "name": "Venator vestige",
     "icon": "Venator vestige.png",
-    "gp": 60082082,
-    "note": "priced as Venator ring"
+    "gp": 57554980,
+    "note": "from Venator ring, minus materials"
    },
    {
     "name": "Virtus robe top",

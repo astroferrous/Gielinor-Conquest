@@ -37,6 +37,26 @@ async function drawMap(canvas, holders, selected) {
   g.putImageData(out, 0, 0);
 }
 
+// A region's glow: light spilling out from its outline, and a faint tint inside. Half size, as it's soft anyway.
+const glows = {};
+async function glowOf(spot) {
+  const { ids } = await mapLayers;
+  if (glows[spot.key]) return glows[spot.key];
+  const size = { width: MAP.w / 2, height: Math.ceil(MAP.h / 2) };
+  const mask = Object.assign(document.createElement('canvas'), size), m = mask.getContext('2d'), shape = m.createImageData(size.width, size.height);
+  for (let y = 0, i = 0; y < size.height; y++) for (let x = 0; x < size.width; x++, i += 4) {
+    if (Math.round(ids[(y * 2 * MAP.w + x * 2) * 4] / 20) === spot.id) shape.data.set([255, 236, 170, 255], i);
+  }
+  m.putImageData(shape, 0, 0);
+  const glow = Object.assign(document.createElement('canvas'), size), g = glow.getContext('2d');
+  g.shadowColor = 'rgb(255, 226, 140)';
+  for (const blur of [4, 14]) { g.shadowBlur = blur; g.drawImage(mask, 0, 0); }
+  g.shadowBlur = 0; g.shadowColor = 'transparent';
+  g.globalCompositeOperation = 'destination-out'; g.globalAlpha = 0.94;
+  g.drawImage(mask, 0, 0);
+  return glows[spot.key] = glow;
+}
+
 async function spotAt(canvas, event) {
   const { ids } = await mapLayers, box = canvas.getBoundingClientRect();
   const x = Math.floor((event.clientX - box.left) / box.width * MAP.w), y = Math.floor((event.clientY - box.top) / box.height * MAP.h);

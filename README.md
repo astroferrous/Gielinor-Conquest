@@ -14,6 +14,7 @@ A clan event for Old School RuneScape: teams fight over a map of Gielinor with t
 
 - Teams and dates: `js/config.js`
 - Bosses and drops: `tools/drops.txt`, then run `python tools/prices.py` to fetch prices. Run it once when the event starts, so prices stay locked.
+- Drops you can't sell until you turn them into something, like the Araxyte fang, are priced from what they make. The recipes are in `tools/drops.txt`.
 - Boss animations: `assets/bosses`, named in the third column of `tools/drops.txt`
 - Sample drops and KC: `js/demo.js`
 

@@ -24,6 +24,23 @@ def price(name):
     raise SystemExit('No price for ' + name)
 
 
+def worth(ref):
+    """'Item - 3 x Material / 4': what an untradeable part adds to the item it makes, shared between the parts."""
+    ref, _, parts = (p.strip() for p in ref.partition(' / '))
+    whole, *materials = ref.split(' - ')
+
+    def cost(text):
+        count, x, name = text.strip().partition(' x ')
+        return int(count) * price(name) if x else price(text.strip())
+
+    count, x, name = whole.partition(' x ')
+    label = f'{int(count):,} {name}' if x else whole
+    value = round((cost(whole) - sum(map(cost, materials))) / int(parts or 1))
+    if value <= 0:
+        raise SystemExit('Worth nothing: ' + ref)
+    return value, (f'1/{parts} of ' if parts else 'from ') + label + (', minus materials' if materials else '')
+
+
 bosses = []
 for line in (ROOT / 'tools/drops.txt').read_text(encoding='utf-8').splitlines():
     if not line.strip() or line[0] == '#':
@@ -35,9 +52,8 @@ for line in (ROOT / 'tools/drops.txt').read_text(encoding='utf-8').splitlines():
         if ref == '?':
             out.append({'name': name, 'icon': name + '.png', 'gp': 0, 'note': 'no GE price'})
         elif ref:
-            whole, parts = (p.strip() for p in ref.split('/'))
-            note = f'priced as {whole}' if parts == '1' else f'1/{parts} of {whole}'
-            out.append({'name': name, 'icon': name + '.png', 'gp': round(price(whole) / int(parts)), 'note': note})
+            value, note = worth(ref)
+            out.append({'name': name, 'icon': name + '.png', 'gp': value, 'note': note})
         else:
             item = items[name.lower()]
             out.append({'name': item['name'], 'icon': item['icon'], 'gp': price(name)})

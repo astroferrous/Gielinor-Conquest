@@ -26,8 +26,29 @@ const byName = (a, b) => a.name.replace(/^The /, '').localeCompare(b.name.replac
 
 // ------------------------------------------------------------ the map
 const canvas = h('canvas', { width: MAP.w, height: MAP.h, 'aria-hidden': 'true' });
-canvas.addEventListener('click', async e => { const s = await spotAt(canvas, e); if (s) location.hash = s.key; });
-canvas.addEventListener('mousemove', async e => { canvas.style.cursor = await spotAt(canvas, e) ? 'pointer' : ''; });
+// Clicking outside every region goes back to the leaderboard of regions held.
+canvas.addEventListener('click', async e => { location.hash = (await spotAt(canvas, e))?.key || ''; });
+// The region under the pointer, or whose banner has the pointer or keyboard focus, glows.
+const glow = h('canvas', { class: 'glow', width: MAP.w / 2, height: Math.ceil(MAP.h / 2), 'aria-hidden': 'true' });
+let glowing = null;
+async function light(spot) {
+  const key = spot?.id ? spot.key : null;
+  if (key === glowing) return;
+  glowing = key;
+  glow.classList.toggle('on', !!key);
+  if (!key) return;   // the old glow stays drawn while it fades out
+  const art = await glowOf(spot);
+  if (glowing !== key) return;
+  const g = glow.getContext('2d');
+  g.clearRect(0, 0, glow.width, glow.height);
+  g.drawImage(art, 0, 0);
+}
+const pinSpot = e => { const pin = e.target.closest?.('.pin'); return pin && (spotBy(pin.hash.slice(1)) || {}); };
+async function point(e) {
+  const spot = pinSpot(e) || await spotAt(canvas, e);
+  canvas.style.cursor = spot ? 'pointer' : '';
+  light(spot);
+}
 
 function mapView(selected) {
   drawMap(canvas, Object.fromEntries(SPOTS.map(s => [s.key, result.spots[s.key].holder])), selected);
@@ -35,7 +56,7 @@ function mapView(selected) {
     href: '#' + s.key, class: 'pin ' + look, 'aria-label': label, 'aria-current': s.key === selected ? 'true' : null,
     style: `left:${s.x / MAP.w * 100}%;top:${s.y / MAP.h * 100}%`,
   }, h('img', { src: 'assets/banners/' + art, alt: '' }), h('span', { class: 'tag' }, s.name, tag));
-  return h('section', { class: 'map', 'aria-label': 'War map' }, h('div', { class: 'map-inner' }, canvas,
+  return h('section', { class: 'map', 'aria-label': 'War map' }, h('div', { class: 'map-inner', onmousemove: point, onmouseleave: () => light(null), onfocusin: e => light(pinSpot(e)), onfocusout: () => light(null) }, canvas, glow,
     SPOTS.map(s => {
       const { holder, total } = result.spots[s.key], value = holder ? amount(s, total[holder]) : 'open';
       return pin(s, `${s.raid ? 'raid' : ''} ${holder || 'open'}`, `${title(s)}: ${holder ? `${TEAMS[holder].name}, ${value}` : 'open'}`,
@@ -52,11 +73,10 @@ function overview() {
     return { s, first, chased: total[second], gap: total[first] - total[second] };
   }).filter(f => f.chased).sort((a, b) => a.gap - b.gap).slice(0, 3);
   return [
-    h('section', { class: 'card' }, h('h2', {}, 'Map control'),
-      rank.map(t => h('div', { class: 'control ' + t },
-        h('div', { class: 'row' }, h('span', {}, h('b', {}, TEAMS[t].name), h('small', {}, plural(sets[t], 'full set'))), h('b', { class: 'big' }, held[t].length)),
-        h('div', { class: 'pips' }, held[t].map(s => h('i', { class: s.raid ? 'raid' : null, title: title(s) }))))),
-      h('p', { class: 'note' }, 'Gold outline: raid. A full set is one Jad, one Zuk and one Sol.'),
+    h('section', { class: 'card' }, h('h2', {}, 'Regions Held'),
+      ranks(rank, t => held[t].length, t => held[t].length / Math.max(1, held[x].length), t => h('p', { class: 'held' },
+        held[t].length ? held[t].map((s, i) => [i > 0 && ', ', h('a', { href: '#' + s.key }, s.name)]) : 'None yet', h('small', {}, plural(sets[t], 'full set')))),
+      h('p', { class: 'note' }, `Out of ${SPOTS.length}: ten regions and four raids. A full set is one Jad, one Zuk and one Sol.`),
       held[x].length === held[y].length && h('p', { class: 'tie' }, `Tied at ${held[x].length}: `, short(x),
         sets[x] !== sets[y] ? ` leads, ${plural(sets[x], 'full set')} to ${sets[y]}` : ' leads on total GP')),
     h('section', { class: 'card' }, h('h2', {}, 'Closest fights'),
@@ -69,9 +89,9 @@ function overview() {
   ];
 }
 
-const ranks = (order, value, width) => h('ol', { class: 'ranks' }, order.map((t, i) => h('li', { class: t },
+const ranks = (order, value, width, extra) => h('ol', { class: 'ranks' }, order.map((t, i) => h('li', { class: t },
   h('div', { class: 'row' }, h('span', {}, h('em', {}, i + 1), h('b', {}, TEAMS[t].name)), h('b', { class: 'big' }, value(t))),
-  h('div', { class: 'bar' }, h('i', { style: `width:${width(t) * 100}%` })))));
+  h('div', { class: 'bar' }, h('i', { style: `width:${width(t) * 100}%` })), extra?.(t))));
 const panelTop = name => h('header', { class: 'row' }, h('h2', {}, name), h('a', { href: '#', class: 'close', 'aria-label': 'Close and show the whole map' }, '×'));
 
 function spotPanel(spot, inBosses) {
@@ -137,6 +157,7 @@ function render() {
   const [key, page, id] = location.hash.slice(1).split('/'), spot = spotBy(key), challenge = CHALLENGES.find(c => c.key === key), inBosses = !!spot && page === 'bosses';
   // Redrawing loses the keyboard focus and the list's scroll, so note them and put them back.
   const on = document.activeElement, add = on?.dataset?.add, where = ['.list', '.button', '.tools'].find(c => on?.closest?.(c)), scroll = document.querySelector('.list')?.scrollTop;
+  if (inBosses) light(null);
   root.replaceChildren(
     h('header', { class: 'top' },
       h('div', {}, h('h1', {}, h('a', { href: '#' }, EVENT.title)), h('p', {}, 'Hold the most of ten regions and four raids. Jad, Zuk and Sol break ties.')),
