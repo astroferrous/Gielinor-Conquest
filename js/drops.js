@@ -1,0 +1,1563 @@
+// Made by tools/prices.py from tools/drops.txt. Don't edit by hand.
+const PRICED_ON = '2026-12-19';
+const BOSSES = [
+ {
+  "spot": "kourend",
+  "name": "Alchemical Hydra",
+  "video": "alchemical-hydra",
+  "pet": "Ikkle Hydra",
+  "drops": [
+   {
+    "name": "Hydra's claw",
+    "icon": "Hydra's claw.png",
+    "gp": 41796217
+   },
+   {
+    "name": "Hydra leather",
+    "icon": "Hydra leather.png",
+    "gp": 8337467
+   },
+   {
+    "name": "Hydra's eye",
+    "icon": "Hydra's eye.png",
+    "gp": 469611,
+    "note": "1/3 of Brimstone ring"
+   },
+   {
+    "name": "Hydra's fang",
+    "icon": "Hydra's fang.png",
+    "gp": 469611,
+    "note": "1/3 of Brimstone ring"
+   },
+   {
+    "name": "Hydra's heart",
+    "icon": "Hydra's heart.png",
+    "gp": 469611,
+    "note": "1/3 of Brimstone ring"
+   }
+  ]
+ },
+ {
+  "spot": "varlamore",
+  "name": "Vardorvis",
+  "video": "vardorvis",
+  "pet": "Butch",
+  "drops": [
+   {
+    "name": "Ultor vestige",
+    "icon": "Ultor vestige.png",
+    "gp": 96824434,
+    "note": "priced as Ultor ring"
+   },
+   {
+    "name": "Executioner's axe head",
+    "icon": "Executioner's axe head.png",
+    "gp": 76280370,
+    "note": "1/4 of Soulreaper axe"
+   },
+   {
+    "name": "Virtus robe top",
+    "icon": "Virtus robe top.png",
+    "gp": 28352990
+   },
+   {
+    "name": "Virtus robe bottom",
+    "icon": "Virtus robe bottom.png",
+    "gp": 18513609
+   },
+   {
+    "name": "Virtus mask",
+    "icon": "Virtus mask.png",
+    "gp": 4266338
+   }
+  ]
+ },
+ {
+  "spot": "kourend",
+  "name": "Yama",
+  "video": "yama",
+  "pet": "Yami",
+  "drops": [
+   {
+    "name": "Oathplate chest",
+    "icon": "Oathplate chest.png",
+    "gp": 71954761
+   },
+   {
+    "name": "Oathplate legs",
+    "icon": "Oathplate legs.png",
+    "gp": 71896640
+   },
+   {
+    "name": "Oathplate helm",
+    "icon": "Oathplate helm.png",
+    "gp": 71311986
+   },
+   {
+    "name": "Soulflame horn",
+    "icon": "Soulflame horn.png",
+    "gp": 1359338
+   }
+  ]
+ },
+ {
+  "spot": "kourend",
+  "name": "Sarachnis",
+  "video": "",
+  "pet": "Sraracha",
+  "drops": [
+   {
+    "name": "Sarachnis cudgel",
+    "icon": "Sarachnis cudgel.png",
+    "gp": 73067
+   }
+  ]
+ },
+ {
+  "spot": "kourend",
+  "name": "Hespori",
+  "video": "hespori",
+  "pet": "Tangleroot",
+  "drops": [
+   {
+    "name": "Bottomless compost bucket",
+    "icon": "Bottomless compost bucket.png",
+    "gp": 300008
+   }
+  ]
+ },
+ {
+  "spot": "varlamore",
+  "name": "Fortis Colosseum",
+  "video": "",
+  "pet": "Smol Heredit",
+  "drops": [
+   {
+    "name": "Tonalztics of Ralos (uncharged)",
+    "icon": "Tonalztics of Ralos (uncharged).png",
+    "gp": 106348280
+   },
+   {
+    "name": "Sunfire fanatic chausses",
+    "icon": "Sunfire fanatic chausses.png",
+    "gp": 2060193
+   },
+   {
+    "name": "Echo crystal",
+    "icon": "Echo crystal.png",
+    "gp": 1134787
+   },
+   {
+    "name": "Sunfire fanatic cuirass",
+    "icon": "Sunfire fanatic cuirass.png",
+    "gp": 1061214
+   },
+   {
+    "name": "Sunfire fanatic helm",
+    "icon": "Sunfire fanatic helm.png",
+    "gp": 762422
+   }
+  ]
+ },
+ {
+  "spot": "varlamore",
+  "name": "Doom of Mokhaiotl",
+  "video": "doom-of-mokhaiotl",
+  "pet": "Dom",
+  "drops": [
+   {
+    "name": "Avernic treads",
+    "icon": "Avernic treads.png",
+    "gp": 134755205
+   },
+   {
+    "name": "Eye of Ayak (uncharged)",
+    "icon": "Eye of Ayak (uncharged).png",
+    "gp": 30054512
+   },
+   {
+    "name": "Mokhaiotl cloth",
+    "icon": "Mokhaiotl cloth.png",
+    "gp": 0,
+    "note": "no GE price"
+   }
+  ]
+ },
+ {
+  "spot": "varlamore",
+  "name": "The Hueycoatl",
+  "video": "",
+  "pet": "Huberte",
+  "drops": [
+   {
+    "name": "Dragon hunter wand",
+    "icon": "Dragon hunter wand.png",
+    "gp": 12440052
+   },
+   {
+    "name": "Tome of Earth (empty)",
+    "icon": "Tome of Earth (empty).png",
+    "gp": 863342
+   },
+   {
+    "name": "Hueycoatl hide",
+    "icon": "Hueycoatl hide.png",
+    "gp": 400632
+   }
+  ]
+ },
+ {
+  "spot": "varlamore",
+  "name": "Moons of Peril",
+  "video": "",
+  "pet": "",
+  "drops": [
+   {
+    "name": "Blood Moon tassets",
+    "icon": "Blood Moon tassets.png",
+    "gp": 6987490
+   },
+   {
+    "name": "Dual macuahuitl",
+    "icon": "Dual macuahuitl.png",
+    "gp": 3862061
+   },
+   {
+    "name": "Blue Moon tassets",
+    "icon": "Blue Moon tassets.png",
+    "gp": 3113712
+   },
+   {
+    "name": "Blood Moon chestplate",
+    "icon": "Blood Moon chestplate.png",
+    "gp": 2993799
+   },
+   {
+    "name": "Eclipse Moon tassets",
+    "icon": "Eclipse Moon tassets.png",
+    "gp": 2260688
+   },
+   {
+    "name": "Eclipse Moon chestplate",
+    "icon": "Eclipse Moon chestplate.png",
+    "gp": 1959342
+   },
+   {
+    "name": "Blue Moon chestplate",
+    "icon": "Blue Moon chestplate.png",
+    "gp": 1169768
+   },
+   {
+    "name": "Eclipse Moon helm",
+    "icon": "Eclipse Moon helm.png",
+    "gp": 847454
+   },
+   {
+    "name": "Blood Moon helm",
+    "icon": "Blood Moon helm.png",
+    "gp": 823164
+   },
+   {
+    "name": "Blue Moon helm",
+    "icon": "Blue Moon helm.png",
+    "gp": 668550
+   },
+   {
+    "name": "Eclipse atlatl",
+    "icon": "Eclipse atlatl.png",
+    "gp": 287648
+   },
+   {
+    "name": "Blue Moon spear",
+    "icon": "Blue Moon spear.png",
+    "gp": 255680
+   }
+  ]
+ },
+ {
+  "spot": "varlamore",
+  "name": "Amoxliatl",
+  "video": "amoxliatl",
+  "pet": "Moxi",
+  "drops": [
+   {
+    "name": "Glacial temotli",
+    "icon": "Glacial temotli.png",
+    "gp": 50868
+   }
+  ]
+ },
+ {
+  "spot": "tirannwn",
+  "name": "Zulrah",
+  "video": "zulrah",
+  "pet": "Pet Snakeling",
+  "drops": [
+   {
+    "name": "Tanzanite fang",
+    "icon": "Tanzanite fang.png",
+    "gp": 7294419
+   },
+   {
+    "name": "Magic fang",
+    "icon": "Magic fang.png",
+    "gp": 2466808
+   },
+   {
+    "name": "Serpentine visage",
+    "icon": "Serpentine visage.png",
+    "gp": 2459730
+   },
+   {
+    "name": "Uncut onyx",
+    "icon": "Uncut onyx.png",
+    "gp": 2152970
+   },
+   {
+    "name": "Tanzanite mutagen",
+    "icon": "Tanzanite mutagen.png",
+    "gp": 0,
+    "note": "no GE price"
+   },
+   {
+    "name": "Magma mutagen",
+    "icon": "Magma mutagen.png",
+    "gp": 0,
+    "note": "no GE price"
+   }
+  ]
+ },
+ {
+  "spot": "tirannwn",
+  "name": "The Gauntlet",
+  "video": "the-gauntlet",
+  "pet": "Youngllef",
+  "drops": [
+   {
+    "name": "Enhanced crystal weapon seed",
+    "icon": "Enhanced crystal weapon seed.png",
+    "gp": 77849526
+   },
+   {
+    "name": "Crystal armour seed",
+    "icon": "Crystal armour seed.png",
+    "gp": 4790824
+   },
+   {
+    "name": "Crystal weapon seed",
+    "icon": "Crystal weapon seed.png",
+    "gp": 330490
+   }
+  ]
+ },
+ {
+  "spot": "tirannwn",
+  "name": "Corrupted Gauntlet",
+  "video": "corrupted-gauntlet",
+  "pet": "Youngllef",
+  "drops": [
+   {
+    "name": "Enhanced crystal weapon seed",
+    "icon": "Enhanced crystal weapon seed.png",
+    "gp": 77849526
+   },
+   {
+    "name": "Crystal armour seed",
+    "icon": "Crystal armour seed.png",
+    "gp": 4790824
+   },
+   {
+    "name": "Crystal weapon seed",
+    "icon": "Crystal weapon seed.png",
+    "gp": 330490
+   }
+  ]
+ },
+ {
+  "spot": "tirannwn",
+  "name": "Zalcano",
+  "video": "",
+  "pet": "Smolcano",
+  "drops": [
+   {
+    "name": "Crystal tool seed",
+    "icon": "Crystal tool seed.png",
+    "gp": 19590940
+   },
+   {
+    "name": "Zalcano shard",
+    "icon": "Zalcano shard.png",
+    "gp": 97503
+   }
+  ]
+ },
+ {
+  "spot": "kandarin",
+  "name": "Thermonuclear Smoke Devil",
+  "video": "",
+  "pet": "Pet Smoke Devil",
+  "drops": [
+   {
+    "name": "Smoke battlestaff",
+    "icon": "Smoke battlestaff.png",
+    "gp": 1829190
+   },
+   {
+    "name": "Occult necklace",
+    "icon": "Occult necklace.png",
+    "gp": 315169
+   },
+   {
+    "name": "Dragon chainbody",
+    "icon": "Dragon chainbody.png",
+    "gp": 169392
+   }
+  ]
+ },
+ {
+  "spot": "kandarin",
+  "name": "Kraken",
+  "video": "",
+  "pet": "Pet Kraken",
+  "drops": [
+   {
+    "name": "Trident of the Seas (full)",
+    "icon": "Trident of the Seas (full).png",
+    "gp": 877214
+   },
+   {
+    "name": "Kraken tentacle",
+    "icon": "Kraken tentacle.png",
+    "gp": 164274
+   }
+  ]
+ },
+ {
+  "spot": "fremennik",
+  "name": "Vorkath",
+  "video": "vorkath",
+  "pet": "Vorki",
+  "drops": [
+   {
+    "name": "Skeletal visage",
+    "icon": "Skeletal visage.png",
+    "gp": 10505543
+   },
+   {
+    "name": "Draconic visage",
+    "icon": "Draconic visage.png",
+    "gp": 2656976
+   },
+   {
+    "name": "Dragonbone necklace",
+    "icon": "Dragonbone necklace.png",
+    "gp": 77638
+   }
+  ]
+ },
+ {
+  "spot": "fremennik",
+  "name": "Duke Sucellus",
+  "video": "duke-sucellus",
+  "pet": "Baron",
+  "drops": [
+   {
+    "name": "Eye of the Duke",
+    "icon": "Eye of the Duke.png",
+    "gp": 76280370,
+    "note": "1/4 of Soulreaper axe"
+   },
+   {
+    "name": "Virtus robe top",
+    "icon": "Virtus robe top.png",
+    "gp": 28352990
+   },
+   {
+    "name": "Magus vestige",
+    "icon": "Magus vestige.png",
+    "gp": 21598054,
+    "note": "priced as Magus ring"
+   },
+   {
+    "name": "Virtus robe bottom",
+    "icon": "Virtus robe bottom.png",
+    "gp": 18513609
+   },
+   {
+    "name": "Virtus mask",
+    "icon": "Virtus mask.png",
+    "gp": 4266338
+   }
+  ]
+ },
+ {
+  "spot": "fremennik",
+  "name": "Phantom Muspah",
+  "video": "phantom-muspah",
+  "pet": "Muphin",
+  "drops": [
+   {
+    "name": "Venator shard",
+    "icon": "Venator shard.png",
+    "gp": 13479737
+   },
+   {
+    "name": "Ancient icon",
+    "icon": "Ancient icon.png",
+    "gp": 0,
+    "note": "no GE price"
+   }
+  ]
+ },
+ {
+  "spot": "fremennik",
+  "name": "Dagannoth Rex",
+  "video": "",
+  "pet": "Pet Dagannoth Rex",
+  "drops": [
+   {
+    "name": "Berserker ring",
+    "icon": "Berserker ring.png",
+    "gp": 3427943
+   },
+   {
+    "name": "Dragon axe",
+    "icon": "Dragon axe.png",
+    "gp": 66224
+   },
+   {
+    "name": "Warrior ring",
+    "icon": "Warrior ring.png",
+    "gp": 51286
+   }
+  ]
+ },
+ {
+  "spot": "fremennik",
+  "name": "Dagannoth Prime",
+  "video": "",
+  "pet": "Pet Dagannoth Prime",
+  "drops": [
+   {
+    "name": "Seers ring",
+    "icon": "Seers ring.png",
+    "gp": 621910
+   },
+   {
+    "name": "Dragon axe",
+    "icon": "Dragon axe.png",
+    "gp": 66224
+   },
+   {
+    "name": "Mud battlestaff",
+    "icon": "Mud battlestaff.png",
+    "gp": 23828
+   }
+  ]
+ },
+ {
+  "spot": "fremennik",
+  "name": "Dagannoth Supreme",
+  "video": "",
+  "pet": "Pet Dagannoth Supreme",
+  "drops": [
+   {
+    "name": "Archers ring",
+    "icon": "Archers ring.png",
+    "gp": 2019556
+   },
+   {
+    "name": "Dragon axe",
+    "icon": "Dragon axe.png",
+    "gp": 66224
+   },
+   {
+    "name": "Seercull",
+    "icon": "Seercull.png",
+    "gp": 39954
+   }
+  ]
+ },
+ {
+  "spot": "asgarnia",
+  "name": "Nex",
+  "video": "",
+  "pet": "Nexling",
+  "drops": [
+   {
+    "name": "Nihil horn",
+    "icon": "Nihil horn.png",
+    "gp": 283177614
+   },
+   {
+    "name": "Torva full helm (damaged)",
+    "icon": "Torva full helm (damaged).png",
+    "gp": 161531292
+   },
+   {
+    "name": "Torva platebody (damaged)",
+    "icon": "Torva platebody (damaged).png",
+    "gp": 130110311
+   },
+   {
+    "name": "Zaryte vambraces",
+    "icon": "Zaryte vambraces.png",
+    "gp": 90171426
+   },
+   {
+    "name": "Torva platelegs (damaged)",
+    "icon": "Torva platelegs (damaged).png",
+    "gp": 78927060
+   },
+   {
+    "name": "Ancient hilt",
+    "icon": "Ancient hilt.png",
+    "gp": 26359898
+   }
+  ]
+ },
+ {
+  "spot": "asgarnia",
+  "name": "Kree'arra",
+  "video": "",
+  "pet": "Pet Kree'arra",
+  "drops": [
+   {
+    "name": "Armadyl chestplate",
+    "icon": "Armadyl chestplate.png",
+    "gp": 33066614
+   },
+   {
+    "name": "Armadyl chainskirt",
+    "icon": "Armadyl chainskirt.png",
+    "gp": 24269576
+   },
+   {
+    "name": "Armadyl helmet",
+    "icon": "Armadyl helmet.png",
+    "gp": 8439454
+   },
+   {
+    "name": "Armadyl hilt",
+    "icon": "Armadyl hilt.png",
+    "gp": 6067220
+   }
+  ]
+ },
+ {
+  "spot": "asgarnia",
+  "name": "General Graardor",
+  "video": "",
+  "pet": "Pet General Graardor",
+  "drops": [
+   {
+    "name": "Bandos chestplate",
+    "icon": "Bandos chestplate.png",
+    "gp": 17598622
+   },
+   {
+    "name": "Bandos hilt",
+    "icon": "Bandos hilt.png",
+    "gp": 13004182
+   },
+   {
+    "name": "Bandos tassets",
+    "icon": "Bandos tassets.png",
+    "gp": 11861314
+   },
+   {
+    "name": "Bandos boots",
+    "icon": "Bandos boots.png",
+    "gp": 814765
+   }
+  ]
+ },
+ {
+  "spot": "asgarnia",
+  "name": "Commander Zilyana",
+  "video": "",
+  "pet": "Pet Zilyana",
+  "drops": [
+   {
+    "name": "Armadyl crossbow",
+    "icon": "Armadyl crossbow.png",
+    "gp": 25788262
+   },
+   {
+    "name": "Saradomin hilt",
+    "icon": "Saradomin hilt.png",
+    "gp": 22435982
+   },
+   {
+    "name": "Saradomin sword",
+    "icon": "Saradomin sword.png",
+    "gp": 89905
+   },
+   {
+    "name": "Saradomin's light",
+    "icon": "Saradomin's light.png",
+    "gp": 35198
+   }
+  ]
+ },
+ {
+  "spot": "asgarnia",
+  "name": "K'ril Tsutsaroth",
+  "video": "",
+  "pet": "Pet K'ril Tsutsaroth",
+  "drops": [
+   {
+    "name": "Zamorak hilt",
+    "icon": "Zamorak hilt.png",
+    "gp": 15168504
+   },
+   {
+    "name": "Staff of the Dead",
+    "icon": "Staff of the Dead.png",
+    "gp": 4979972
+   },
+   {
+    "name": "Zamorakian spear",
+    "icon": "Zamorakian spear.png",
+    "gp": 678877
+   },
+   {
+    "name": "Steam battlestaff",
+    "icon": "Steam battlestaff.png",
+    "gp": 34108
+   }
+  ]
+ },
+ {
+  "spot": "asgarnia",
+  "name": "Cerberus",
+  "video": "",
+  "pet": "Hellpuppy",
+  "drops": [
+   {
+    "name": "Primordial crystal",
+    "icon": "Primordial crystal.png",
+    "gp": 15638407
+   },
+   {
+    "name": "Smouldering stone",
+    "icon": "Smouldering stone.png",
+    "gp": 3762432
+   },
+   {
+    "name": "Eternal crystal",
+    "icon": "Eternal crystal.png",
+    "gp": 2786305
+   },
+   {
+    "name": "Pegasian crystal",
+    "icon": "Pegasian crystal.png",
+    "gp": 71675
+   }
+  ]
+ },
+ {
+  "spot": "asgarnia",
+  "name": "The Whisperer",
+  "video": "the-whisperer",
+  "pet": "Wisp",
+  "drops": [
+   {
+    "name": "Siren's staff",
+    "icon": "Siren's staff.png",
+    "gp": 76280370,
+    "note": "1/4 of Soulreaper axe"
+   },
+   {
+    "name": "Virtus robe top",
+    "icon": "Virtus robe top.png",
+    "gp": 28352990
+   },
+   {
+    "name": "Virtus robe bottom",
+    "icon": "Virtus robe bottom.png",
+    "gp": 18513609
+   },
+   {
+    "name": "Bellator vestige",
+    "icon": "Bellator vestige.png",
+    "gp": 15778798,
+    "note": "priced as Bellator ring"
+   },
+   {
+    "name": "Virtus mask",
+    "icon": "Virtus mask.png",
+    "gp": 4266338
+   }
+  ]
+ },
+ {
+  "spot": "asgarnia",
+  "name": "Royal Titans",
+  "video": "royal-titans",
+  "pet": "Bran",
+  "drops": [
+   {
+    "name": "Ice element staff crown",
+    "icon": "Ice element staff crown.png",
+    "gp": 3507446
+   },
+   {
+    "name": "Fire element staff crown",
+    "icon": "Fire element staff crown.png",
+    "gp": 3151587
+   }
+  ]
+ },
+ {
+  "spot": "asgarnia",
+  "name": "Giant Mole",
+  "video": "",
+  "pet": "Baby Mole",
+  "drops": [
+   {
+    "name": "Mole claw",
+    "icon": "Mole claw.png",
+    "gp": 4269
+   },
+   {
+    "name": "Mole skin",
+    "icon": "Mole skin.png",
+    "gp": 4037
+   }
+  ]
+ },
+ {
+  "spot": "asgarnia",
+  "name": "Scurrius",
+  "video": "",
+  "pet": "Scurry",
+  "drops": [
+   {
+    "name": "Scurrius' spine",
+    "icon": "Scurrius' spine.png",
+    "gp": 0,
+    "note": "no GE price"
+   }
+  ]
+ },
+ {
+  "spot": "wilderness",
+  "name": "Corporeal Beast",
+  "video": "",
+  "pet": "Pet dark core",
+  "drops": [
+   {
+    "name": "Elysian sigil",
+    "icon": "Elysian sigil.png",
+    "gp": 380000000
+   },
+   {
+    "name": "Arcane sigil",
+    "icon": "Arcane sigil.png",
+    "gp": 114354775
+   },
+   {
+    "name": "Spectral sigil",
+    "icon": "Spectral sigil.png",
+    "gp": 15584748
+   },
+   {
+    "name": "Holy elixir",
+    "icon": "Holy elixir.png",
+    "gp": 772473
+   },
+   {
+    "name": "Spirit shield",
+    "icon": "Spirit shield.png",
+    "gp": 78078
+   }
+  ]
+ },
+ {
+  "spot": "wilderness",
+  "name": "Callisto and Artio",
+  "video": "",
+  "pet": "Callisto cub",
+  "drops": [
+   {
+    "name": "Voidwaker hilt",
+    "icon": "Voidwaker hilt.png",
+    "gp": 566644
+   },
+   {
+    "name": "Dragon pickaxe",
+    "icon": "Dragon pickaxe.png",
+    "gp": 544801
+   },
+   {
+    "name": "Dragon 2h sword",
+    "icon": "Dragon 2h sword.png",
+    "gp": 133458
+   },
+   {
+    "name": "Tyrannical ring",
+    "icon": "Tyrannical ring.png",
+    "gp": 114449
+   },
+   {
+    "name": "Claws of Callisto",
+    "icon": "Claws of Callisto.png",
+    "gp": 47455
+   }
+  ]
+ },
+ {
+  "spot": "wilderness",
+  "name": "Venenatis and Spindel",
+  "video": "",
+  "pet": "Venenatis spiderling",
+  "drops": [
+   {
+    "name": "Voidwaker gem",
+    "icon": "Voidwaker gem.png",
+    "gp": 28513356
+   },
+   {
+    "name": "Dragon pickaxe",
+    "icon": "Dragon pickaxe.png",
+    "gp": 544801
+   },
+   {
+    "name": "Dragon 2h sword",
+    "icon": "Dragon 2h sword.png",
+    "gp": 133458
+   },
+   {
+    "name": "Treasonous ring",
+    "icon": "Treasonous ring.png",
+    "gp": 62332
+   },
+   {
+    "name": "Fangs of Venenatis",
+    "icon": "Fangs of Venenatis.png",
+    "gp": 59314
+   }
+  ]
+ },
+ {
+  "spot": "wilderness",
+  "name": "Vet'ion and Calvar'ion",
+  "video": "",
+  "pet": "Vet'ion Jr.",
+  "drops": [
+   {
+    "name": "Ring of the gods",
+    "icon": "Ring of the gods.png",
+    "gp": 972176
+   },
+   {
+    "name": "Voidwaker blade",
+    "icon": "Voidwaker blade.png",
+    "gp": 647056
+   },
+   {
+    "name": "Dragon pickaxe",
+    "icon": "Dragon pickaxe.png",
+    "gp": 544801
+   },
+   {
+    "name": "Dragon 2h sword",
+    "icon": "Dragon 2h sword.png",
+    "gp": 133458
+   },
+   {
+    "name": "Skull of Vet'ion",
+    "icon": "Skull of Vet'ion.png",
+    "gp": 47706
+   }
+  ]
+ },
+ {
+  "spot": "wilderness",
+  "name": "Chaos Elemental",
+  "video": "",
+  "pet": "Pet chaos elemental",
+  "drops": [
+   {
+    "name": "Dragon pickaxe",
+    "icon": "Dragon pickaxe.png",
+    "gp": 544801
+   },
+   {
+    "name": "Dragon 2h sword",
+    "icon": "Dragon 2h sword.png",
+    "gp": 133458
+   }
+  ]
+ },
+ {
+  "spot": "wilderness",
+  "name": "King Black Dragon",
+  "video": "",
+  "pet": "Prince Black Dragon",
+  "drops": [
+   {
+    "name": "Draconic visage",
+    "icon": "Draconic visage.png",
+    "gp": 2656976
+   },
+   {
+    "name": "Dragon pickaxe",
+    "icon": "Dragon pickaxe.png",
+    "gp": 544801
+   }
+  ]
+ },
+ {
+  "spot": "morytania",
+  "name": "The Nightmare",
+  "video": "phosanis-nightmare",
+  "pet": "Little Nightmare",
+  "drops": [
+   {
+    "name": "Harmonised orb",
+    "icon": "Harmonised orb.png",
+    "gp": 287880364
+   },
+   {
+    "name": "Inquisitor's mace",
+    "icon": "Inquisitor's mace.png",
+    "gp": 126925280
+   },
+   {
+    "name": "Inquisitor's hauberk",
+    "icon": "Inquisitor's hauberk.png",
+    "gp": 116125566
+   },
+   {
+    "name": "Inquisitor's plateskirt",
+    "icon": "Inquisitor's plateskirt.png",
+    "gp": 111237401
+   },
+   {
+    "name": "Inquisitor's great helm",
+    "icon": "Inquisitor's great helm.png",
+    "gp": 88069177
+   },
+   {
+    "name": "Eldritch orb",
+    "icon": "Eldritch orb.png",
+    "gp": 76355142
+   },
+   {
+    "name": "Volatile orb",
+    "icon": "Volatile orb.png",
+    "gp": 21292964
+   },
+   {
+    "name": "Nightmare staff",
+    "icon": "Nightmare staff.png",
+    "gp": 17570506
+   }
+  ]
+ },
+ {
+  "spot": "morytania",
+  "name": "Araxxor",
+  "video": "araxxor",
+  "pet": "Nid",
+  "drops": [
+   {
+    "name": "Noxious pommel",
+    "icon": "Noxious pommel.png",
+    "gp": 10110737,
+    "note": "1/3 of Noxious halberd"
+   },
+   {
+    "name": "Noxious point",
+    "icon": "Noxious point.png",
+    "gp": 10110737,
+    "note": "1/3 of Noxious halberd"
+   },
+   {
+    "name": "Noxious blade",
+    "icon": "Noxious blade.png",
+    "gp": 10110737,
+    "note": "1/3 of Noxious halberd"
+   },
+   {
+    "name": "Araxyte fang",
+    "icon": "Araxyte fang.png",
+    "gp": 0,
+    "note": "no GE price"
+   }
+  ]
+ },
+ {
+  "spot": "morytania",
+  "name": "Barrows",
+  "video": "",
+  "pet": "",
+  "drops": [
+   {
+    "name": "Dharok's greataxe",
+    "icon": "Dharok's greataxe.png",
+    "gp": 1456890
+   },
+   {
+    "name": "Ahrim's robeskirt",
+    "icon": "Ahrim's robeskirt.png",
+    "gp": 1278058
+   },
+   {
+    "name": "Ahrim's robetop",
+    "icon": "Ahrim's robetop.png",
+    "gp": 1214404
+   },
+   {
+    "name": "Karil's leathertop",
+    "icon": "Karil's leathertop.png",
+    "gp": 700310
+   },
+   {
+    "name": "Dharok's platebody",
+    "icon": "Dharok's platebody.png",
+    "gp": 698243
+   },
+   {
+    "name": "Dharok's platelegs",
+    "icon": "Dharok's platelegs.png",
+    "gp": 681279
+   },
+   {
+    "name": "Dharok's helm",
+    "icon": "Dharok's helm.png",
+    "gp": 386846
+   },
+   {
+    "name": "Karil's leatherskirt",
+    "icon": "Karil's leatherskirt.png",
+    "gp": 366056
+   },
+   {
+    "name": "Torag's platebody",
+    "icon": "Torag's platebody.png",
+    "gp": 285359
+   },
+   {
+    "name": "Guthan's platebody",
+    "icon": "Guthan's platebody.png",
+    "gp": 269520
+   },
+   {
+    "name": "Verac's plateskirt",
+    "icon": "Verac's plateskirt.png",
+    "gp": 265478
+   },
+   {
+    "name": "Torag's platelegs",
+    "icon": "Torag's platelegs.png",
+    "gp": 257199
+   },
+   {
+    "name": "Ahrim's hood",
+    "icon": "Ahrim's hood.png",
+    "gp": 217906
+   },
+   {
+    "name": "Torag's helm",
+    "icon": "Torag's helm.png",
+    "gp": 181090
+   },
+   {
+    "name": "Verac's brassard",
+    "icon": "Verac's brassard.png",
+    "gp": 178294
+   },
+   {
+    "name": "Guthan's chainskirt",
+    "icon": "Guthan's chainskirt.png",
+    "gp": 168686
+   },
+   {
+    "name": "Verac's helm",
+    "icon": "Verac's helm.png",
+    "gp": 165664
+   },
+   {
+    "name": "Guthan's helm",
+    "icon": "Guthan's helm.png",
+    "gp": 161174
+   },
+   {
+    "name": "Ahrim's staff",
+    "icon": "Ahrim's staff.png",
+    "gp": 125754
+   },
+   {
+    "name": "Verac's flail",
+    "icon": "Verac's flail.png",
+    "gp": 101494
+   },
+   {
+    "name": "Torag's hammers",
+    "icon": "Torag's hammers.png",
+    "gp": 98502
+   },
+   {
+    "name": "Karil's crossbow",
+    "icon": "Karil's crossbow.png",
+    "gp": 98429
+   },
+   {
+    "name": "Guthan's warspear",
+    "icon": "Guthan's warspear.png",
+    "gp": 76473
+   },
+   {
+    "name": "Karil's coif",
+    "icon": "Karil's coif.png",
+    "gp": 62424
+   }
+  ]
+ },
+ {
+  "spot": "morytania",
+  "name": "Grotesque Guardians",
+  "video": "grotesque-guardians",
+  "pet": "Noon",
+  "drops": [
+   {
+    "name": "Granite hammer",
+    "icon": "Granite hammer.png",
+    "gp": 7345132
+   },
+   {
+    "name": "Black tourmaline core",
+    "icon": "Black tourmaline core.png",
+    "gp": 429337
+   },
+   {
+    "name": "Granite gloves",
+    "icon": "Granite gloves.png",
+    "gp": 24975
+   },
+   {
+    "name": "Granite ring",
+    "icon": "Granite ring.png",
+    "gp": 21274
+   }
+  ]
+ },
+ {
+  "spot": "morytania",
+  "name": "Maggot King",
+  "video": "maggot-king",
+  "pet": "Maggot marquess",
+  "drops": [
+   {
+    "name": "Crimson kisten",
+    "icon": "Crimson kisten.png",
+    "gp": 41063550
+   },
+   {
+    "name": "Elder venator fang",
+    "icon": "Elder venator fang.png",
+    "gp": 0,
+    "note": "no GE price"
+   }
+  ]
+ },
+ {
+  "spot": "desert",
+  "name": "Kalphite Queen",
+  "video": "",
+  "pet": "Kalphite Princess",
+  "drops": [
+   {
+    "name": "Dragon chainbody",
+    "icon": "Dragon chainbody.png",
+    "gp": 169392
+   },
+   {
+    "name": "Dragon 2h sword",
+    "icon": "Dragon 2h sword.png",
+    "gp": 133458
+   }
+  ]
+ },
+ {
+  "spot": "desert",
+  "name": "The Leviathan",
+  "video": "the-leviathan",
+  "pet": "Lil'viathan",
+  "drops": [
+   {
+    "name": "Leviathan's lure",
+    "icon": "Leviathan's lure.png",
+    "gp": 76280370,
+    "note": "1/4 of Soulreaper axe"
+   },
+   {
+    "name": "Venator vestige",
+    "icon": "Venator vestige.png",
+    "gp": 60082082,
+    "note": "priced as Venator ring"
+   },
+   {
+    "name": "Virtus robe top",
+    "icon": "Virtus robe top.png",
+    "gp": 28352990
+   },
+   {
+    "name": "Virtus robe bottom",
+    "icon": "Virtus robe bottom.png",
+    "gp": 18513609
+   },
+   {
+    "name": "Virtus mask",
+    "icon": "Virtus mask.png",
+    "gp": 4266338
+   }
+  ]
+ },
+ {
+  "spot": "cox",
+  "name": "Chambers of Xeric",
+  "video": "",
+  "pet": "Olmlet",
+  "drops": [
+   {
+    "name": "Twisted bow",
+    "icon": "Twisted bow.png",
+    "gp": 1389515967
+   },
+   {
+    "name": "Ancestral robe top",
+    "icon": "Ancestral robe top.png",
+    "gp": 89410370
+   },
+   {
+    "name": "Elder maul",
+    "icon": "Elder maul.png",
+    "gp": 78608306
+   },
+   {
+    "name": "Ancestral robe bottom",
+    "icon": "Ancestral robe bottom.png",
+    "gp": 59606178
+   },
+   {
+    "name": "Kodai insignia",
+    "icon": "Kodai insignia.png",
+    "gp": 42467872
+   },
+   {
+    "name": "Ancestral hat",
+    "icon": "Ancestral hat.png",
+    "gp": 36084304
+   },
+   {
+    "name": "Dragon hunter crossbow",
+    "icon": "Dragon hunter crossbow.png",
+    "gp": 30749132
+   },
+   {
+    "name": "Dragon claws",
+    "icon": "Dragon claws.png",
+    "gp": 30260330
+   },
+   {
+    "name": "Dexterous prayer scroll",
+    "icon": "Dexterous prayer scroll.png",
+    "gp": 13113266
+   },
+   {
+    "name": "Dinh's bulwark",
+    "icon": "Dinh's bulwark.png",
+    "gp": 9695468
+   },
+   {
+    "name": "Twisted buckler",
+    "icon": "Twisted buckler.png",
+    "gp": 7875788
+   },
+   {
+    "name": "Arcane prayer scroll",
+    "icon": "Arcane prayer scroll.png",
+    "gp": 2664988
+   }
+  ]
+ },
+ {
+  "spot": "tob",
+  "name": "Theatre of Blood",
+  "video": "",
+  "pet": "Lil' Zik",
+  "drops": [
+   {
+    "name": "Scythe of Vitur (uncharged)",
+    "icon": "Scythe of Vitur (uncharged).png",
+    "gp": 975055788
+   },
+   {
+    "name": "Avernic defender hilt",
+    "icon": "Avernic defender hilt.png",
+    "gp": 28526449
+   },
+   {
+    "name": "Ghrazi rapier",
+    "icon": "Ghrazi rapier.png",
+    "gp": 17696832
+   },
+   {
+    "name": "Sanguinesti staff (uncharged)",
+    "icon": "Sanguinesti staff (uncharged).png",
+    "gp": 13899876
+   },
+   {
+    "name": "Justiciar chestguard",
+    "icon": "Justiciar chestguard.png",
+    "gp": 9205725
+   },
+   {
+    "name": "Justiciar faceguard",
+    "icon": "Justiciar faceguard.png",
+    "gp": 8936820
+   },
+   {
+    "name": "Justiciar legguards",
+    "icon": "Justiciar legguards.png",
+    "gp": 8498890
+   }
+  ]
+ },
+ {
+  "spot": "toa",
+  "name": "Tombs of Amascut",
+  "video": "",
+  "pet": "Tumeken's guardian",
+  "drops": [
+   {
+    "name": "Tumeken's shadow (uncharged)",
+    "icon": "Tumeken's shadow (uncharged).png",
+    "gp": 785545418
+   },
+   {
+    "name": "Masori body",
+    "icon": "Masori body.png",
+    "gp": 55497446
+   },
+   {
+    "name": "Masori chaps",
+    "icon": "Masori chaps.png",
+    "gp": 36279354
+   },
+   {
+    "name": "Masori mask",
+    "icon": "Masori mask.png",
+    "gp": 16486802
+   },
+   {
+    "name": "Osmumten's fang",
+    "icon": "Osmumten's fang.png",
+    "gp": 13537411
+   },
+   {
+    "name": "Lightbearer",
+    "icon": "Lightbearer.png",
+    "gp": 3564837
+   },
+   {
+    "name": "Elidinis' ward",
+    "icon": "Elidinis' ward.png",
+    "gp": 3320472
+   }
+  ]
+ },
+ {
+  "spot": "tfa",
+  "name": "The Fractured Archive",
+  "video": "",
+  "pet": "Orion",
+  "drops": [
+   {
+    "name": "Obligator (uncharged)",
+    "icon": "Obligator (uncharged).png",
+    "gp": 1922453193
+   },
+   {
+    "name": "Horn of Bran",
+    "icon": "Horn of Bran.png",
+    "gp": 209942213
+   },
+   {
+    "name": "Ascension crossbows",
+    "icon": "Ascension crossbows.png",
+    "gp": 196120106
+   },
+   {
+    "name": "Zorya's tome (uncharged)",
+    "icon": "Zorya's tome (uncharged).png",
+    "gp": 30293356
+   },
+   {
+    "name": "Rondache",
+    "icon": "Rondache.png",
+    "gp": 10405139
+   }
+  ]
+ },
+ {
+  "spot": "pets",
+  "name": "Mad Angel",
+  "video": "mad-angel",
+  "pet": "Aggy",
+  "drops": []
+ },
+ {
+  "spot": "pets",
+  "name": "Shellbane Gryphon",
+  "video": "",
+  "pet": "Gull",
+  "drops": []
+ },
+ {
+  "spot": "pets",
+  "name": "Abyssal Sire",
+  "video": "",
+  "pet": "Abyssal orphan",
+  "drops": []
+ },
+ {
+  "spot": "pets",
+  "name": "Chaos Fanatic",
+  "video": "",
+  "pet": "Pet chaos elemental",
+  "drops": []
+ },
+ {
+  "spot": "pets",
+  "name": "Scorpia",
+  "video": "",
+  "pet": "Scorpia's offspring",
+  "drops": []
+ },
+ {
+  "spot": "pets",
+  "name": "Skotizo",
+  "video": "",
+  "pet": "Skotos",
+  "drops": []
+ },
+ {
+  "spot": "pets",
+  "name": "TzTok-Jad",
+  "video": "",
+  "pet": "TzRek-Jad",
+  "drops": []
+ },
+ {
+  "spot": "pets",
+  "name": "TzKal-Zuk",
+  "video": "",
+  "pet": "Jal-Nib-Rek",
+  "drops": []
+ }
+];

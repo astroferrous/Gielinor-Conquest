@@ -1,0 +1,59 @@
+# Spot | Boss | video | pet | drops, separated by ;
+# "Part = Item / 3" values an untradeable part at a share of the finished item's price. "Part = ?" has no price.
+kourend | Alchemical Hydra | alchemical-hydra | Ikkle Hydra | Hydra's claw; Hydra leather; Hydra's eye = Brimstone ring / 3; Hydra's fang = Brimstone ring / 3; Hydra's heart = Brimstone ring / 3
+varlamore | Vardorvis | vardorvis | Butch | Ultor vestige = Ultor ring / 1; Executioner's axe head = Soulreaper axe / 4; Virtus mask; Virtus robe top; Virtus robe bottom
+kourend | Yama | yama | Yami | Oathplate helm; Oathplate chest; Oathplate legs; Soulflame horn
+kourend | Sarachnis | | Sraracha | Sarachnis cudgel
+kourend | Hespori | hespori | Tangleroot | Bottomless compost bucket
+varlamore | Fortis Colosseum | | Smol Heredit | Tonalztics of ralos (uncharged); Sunfire fanatic helm; Sunfire fanatic cuirass; Sunfire fanatic chausses; Echo crystal
+varlamore | Doom of Mokhaiotl | doom-of-mokhaiotl | Dom | Avernic treads; Eye of ayak (uncharged); Mokhaiotl cloth = ?
+varlamore | The Hueycoatl | | Huberte | Dragon hunter wand; Tome of earth (empty); Hueycoatl hide
+varlamore | Moons of Peril | | | Blood moon helm; Blood moon chestplate; Blood moon tassets; Dual macuahuitl; Blue moon helm; Blue moon chestplate; Blue moon tassets; Blue moon spear; Eclipse moon helm; Eclipse moon chestplate; Eclipse moon tassets; Eclipse atlatl
+varlamore | Amoxliatl | amoxliatl | Moxi | Glacial temotli
+tirannwn | Zulrah | zulrah | Pet Snakeling | Tanzanite fang; Magic fang; Serpentine visage; Uncut onyx; Tanzanite mutagen = ?; Magma mutagen = ?
+tirannwn | The Gauntlet | the-gauntlet | Youngllef | Crystal weapon seed; Crystal armour seed; Enhanced crystal weapon seed
+tirannwn | Corrupted Gauntlet | corrupted-gauntlet | Youngllef | Enhanced crystal weapon seed; Crystal armour seed; Crystal weapon seed
+tirannwn | Zalcano | | Smolcano | Crystal tool seed; Zalcano shard
+kandarin | Thermonuclear Smoke Devil | | Pet Smoke Devil | Occult necklace; Smoke battlestaff; Dragon chainbody
+kandarin | Kraken | | Pet Kraken | Trident of the seas (full); Kraken tentacle
+fremennik | Vorkath | vorkath | Vorki | Skeletal visage; Draconic visage; Dragonbone necklace
+fremennik | Duke Sucellus | duke-sucellus | Baron | Magus vestige = Magus ring / 1; Eye of the Duke = Soulreaper axe / 4; Virtus mask; Virtus robe top; Virtus robe bottom
+fremennik | Phantom Muspah | phantom-muspah | Muphin | Venator shard; Ancient icon = ?
+fremennik | Dagannoth Rex | | Pet Dagannoth Rex | Berserker ring; Warrior ring; Dragon axe
+fremennik | Dagannoth Prime | | Pet Dagannoth Prime | Seers ring; Mud battlestaff; Dragon axe
+fremennik | Dagannoth Supreme | | Pet Dagannoth Supreme | Archers ring; Seercull; Dragon axe
+asgarnia | Nex | | Nexling | Torva full helm (damaged); Torva platebody (damaged); Torva platelegs (damaged); Zaryte vambraces; Nihil horn; Ancient hilt
+asgarnia | Kree'arra | | Pet Kree'arra | Armadyl hilt; Armadyl helmet; Armadyl chestplate; Armadyl chainskirt
+asgarnia | General Graardor | | Pet General Graardor | Bandos hilt; Bandos chestplate; Bandos tassets; Bandos boots
+asgarnia | Commander Zilyana | | Pet Zilyana | Saradomin hilt; Armadyl crossbow; Saradomin sword; Saradomin's light
+asgarnia | K'ril Tsutsaroth | | Pet K'ril Tsutsaroth | Zamorak hilt; Zamorakian spear; Staff of the dead; Steam battlestaff
+asgarnia | Cerberus | | Hellpuppy | Primordial crystal; Pegasian crystal; Eternal crystal; Smouldering stone
+asgarnia | The Whisperer | the-whisperer | Wisp | Bellator vestige = Bellator ring / 1; Siren's staff = Soulreaper axe / 4; Virtus mask; Virtus robe top; Virtus robe bottom
+asgarnia | Royal Titans | royal-titans | Bran | Fire element staff crown; Ice element staff crown
+asgarnia | Giant Mole | | Baby Mole | Mole claw; Mole skin
+asgarnia | Scurrius | | Scurry | Scurrius' spine = ?
+wilderness | Corporeal Beast | | Pet dark core | Elysian sigil; Arcane sigil; Spectral sigil; Spirit shield; Holy elixir
+wilderness | Callisto and Artio | | Callisto cub | Voidwaker hilt; Claws of callisto; Tyrannical ring; Dragon pickaxe; Dragon 2h sword
+wilderness | Venenatis and Spindel | | Venenatis spiderling | Voidwaker gem; Fangs of venenatis; Treasonous ring; Dragon pickaxe; Dragon 2h sword
+wilderness | Vet'ion and Calvar'ion | | Vet'ion Jr. | Voidwaker blade; Skull of vet'ion; Ring of the gods; Dragon pickaxe; Dragon 2h sword
+wilderness | Chaos Elemental | | Pet chaos elemental | Dragon pickaxe; Dragon 2h sword
+wilderness | King Black Dragon | | Prince Black Dragon | Draconic visage; Dragon pickaxe
+morytania | The Nightmare | phosanis-nightmare | Little Nightmare | Inquisitor's great helm; Inquisitor's hauberk; Inquisitor's plateskirt; Inquisitor's mace; Nightmare staff; Eldritch orb; Harmonised orb; Volatile orb
+morytania | Araxxor | araxxor | Nid | Noxious pommel = Noxious halberd / 3; Noxious point = Noxious halberd / 3; Noxious blade = Noxious halberd / 3; Araxyte fang = ?
+morytania | Barrows | | | Ahrim's hood; Ahrim's robetop; Ahrim's robeskirt; Ahrim's staff; Dharok's helm; Dharok's platebody; Dharok's platelegs; Dharok's greataxe; Guthan's helm; Guthan's platebody; Guthan's chainskirt; Guthan's warspear; Karil's coif; Karil's leathertop; Karil's leatherskirt; Karil's crossbow; Torag's helm; Torag's platebody; Torag's platelegs; Torag's hammers; Verac's helm; Verac's brassard; Verac's plateskirt; Verac's flail
+morytania | Grotesque Guardians | grotesque-guardians | Noon | Black tourmaline core; Granite hammer; Granite ring; Granite gloves
+morytania | Maggot King | maggot-king | Maggot marquess | Crimson kisten; Elder venator fang = ?
+desert | Kalphite Queen | | Kalphite Princess | Dragon chainbody; Dragon 2h sword
+desert | The Leviathan | the-leviathan | Lil'viathan | Venator vestige = Venator ring / 1; Leviathan's lure = Soulreaper axe / 4; Virtus mask; Virtus robe top; Virtus robe bottom
+cox | Chambers of Xeric | | Olmlet | Twisted bow; Elder maul; Kodai insignia; Dragon claws; Ancestral hat; Ancestral robe top; Ancestral robe bottom; Dinh's bulwark; Dragon hunter crossbow; Twisted buckler; Dexterous prayer scroll; Arcane prayer scroll
+tob | Theatre of Blood | | Lil' Zik | Scythe of vitur (uncharged); Ghrazi rapier; Sanguinesti staff (uncharged); Justiciar faceguard; Justiciar chestguard; Justiciar legguards; Avernic defender hilt
+toa | Tombs of Amascut | | Tumeken's guardian | Tumeken's shadow (uncharged); Elidinis' ward; Masori mask; Masori body; Masori chaps; Lightbearer; Osmumten's fang
+tfa | The Fractured Archive | | Orion | Obligator (uncharged); Ascension crossbows; Horn of bran; Zorya's tome (uncharged); Rondache
+pets | Mad Angel | mad-angel | Aggy |
+pets | Shellbane Gryphon | | Gull |
+pets | Abyssal Sire | | Abyssal orphan |
+pets | Chaos Fanatic | | Pet chaos elemental |
+pets | Scorpia | | Scorpia's offspring |
+pets | Skotizo | | Skotos |
+pets | TzTok-Jad | | TzRek-Jad |
+pets | TzKal-Zuk | | Jal-Nib-Rek |

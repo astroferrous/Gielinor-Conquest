@@ -1,0 +1,157 @@
+// The address says what's showing: #kourend, or #kourend/bosses/yama. With no address it's the whole map.
+const drops = [...DEMO_DROPS], kc = DEMO_KC;
+let testing = false, result = score(drops, kc);
+const root = document.getElementById('app'), stillOnly = matchMedia('(prefers-reduced-motion: reduce)');
+
+function h(tag, attrs = {}, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) node.addEventListener(k.slice(2), v);
+    else node.setAttribute(k, v === true ? '' : v);
+  }
+  node.append(...kids.flat(9).filter(k => k != null && k !== false));
+  return node;
+}
+const team = t => h('span', { class: 'team ' + t }, TEAMS[t].name);
+const short = t => h('span', { class: 'team ' + t }, TEAMS[t].name.split(' ')[0]);
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+const amount = (spot, n) => spot.pets ? plural(n, 'pet') : gpText(n);
+const title = s => s.full || s.name;
+// Item icons come from the OSRS Wiki. A missing one is left out.
+const icon = file => h('img', { class: 'icon', alt: '', src: 'https://oldschool.runescape.wiki/images/' + encodeURIComponent(file.replace(/ /g, '_')), onerror: e => e.target.remove() });
+const PET_FORMS = { Muphin: 'Muphin (ranged)', 'Ikkle Hydra': 'Ikkle Hydra (electric)' };   // pets with an icon for each form
+const petIcon = pet => (PET_FORMS[pet] || pet) + '.png';
+const byName = (a, b) => a.name.replace(/^The /, '').localeCompare(b.name.replace(/^The /, ''));
+
+// ------------------------------------------------------------ the map
+const canvas = h('canvas', { width: MAP.w, height: MAP.h, 'aria-hidden': 'true' });
+canvas.addEventListener('click', async e => { const s = await spotAt(canvas, e); if (s) location.hash = s.key; });
+canvas.addEventListener('mousemove', async e => { canvas.style.cursor = await spotAt(canvas, e) ? 'pointer' : ''; });
+
+function mapView(selected) {
+  drawMap(canvas, Object.fromEntries(SPOTS.map(s => [s.key, result.spots[s.key].holder])), selected);
+  const pin = (s, look, label, art, ...tag) => h('a', {
+    href: '#' + s.key, class: 'pin ' + look, 'aria-label': label, 'aria-current': s.key === selected ? 'true' : null,
+    style: `left:${s.x / MAP.w * 100}%;top:${s.y / MAP.h * 100}%`,
+  }, h('img', { src: 'assets/banners/' + art, alt: '' }), h('span', { class: 'tag' }, s.name, tag));
+  return h('section', { class: 'map', 'aria-label': 'War map' }, h('div', { class: 'map-inner' }, canvas,
+    SPOTS.map(s => {
+      const { holder, total } = result.spots[s.key], value = holder ? amount(s, total[holder]) : 'open';
+      return pin(s, `${s.raid ? 'raid' : ''} ${holder || 'open'}`, `${title(s)}: ${holder ? `${TEAMS[holder].name}, ${value}` : 'open'}`,
+        (s.raid ? 'raid' : s.key) + '.png', h('b', {}, value));
+    }),
+    CHALLENGES.map(c => pin(c, 'challenge', c.full + ', tiebreaker', c.art, TEAM_KEYS.map(t => h('b', { class: 'team ' + t }, kc[c.key][t]))))));
+}
+
+// ------------------------------------------------------------ the right-hand panel
+function overview() {
+  const { rank, held, sets, spots } = result, [x, y] = rank;
+  const fights = SPOTS.filter(s => !s.pets).map(s => {
+    const [first, second] = ranked(spots[s.key]), { total } = spots[s.key];
+    return { s, first, chased: total[second], gap: total[first] - total[second] };
+  }).filter(f => f.chased).sort((a, b) => a.gap - b.gap).slice(0, 3);
+  return [
+    h('section', { class: 'card' }, h('h2', {}, 'Map control'),
+      rank.map(t => h('div', { class: 'control ' + t },
+        h('div', { class: 'row' }, h('span', {}, h('b', {}, TEAMS[t].name), h('small', {}, plural(sets[t], 'full set'))), h('b', { class: 'big' }, held[t].length)),
+        h('div', { class: 'pips' }, held[t].map(s => h('i', { class: s.raid ? 'raid' : null, title: title(s) }))))),
+      h('p', { class: 'note' }, 'Gold outline: raid. A full set is one Jad, one Zuk and one Sol.'),
+      held[x].length === held[y].length && h('p', { class: 'tie' }, `Tied at ${held[x].length}: `, short(x),
+        sets[x] !== sets[y] ? ` leads, ${plural(sets[x], 'full set')} to ${sets[y]}` : ' leads on total GP')),
+    h('section', { class: 'card' }, h('h2', {}, 'Closest fights'),
+      fights.map(f => h('p', {}, h('a', { href: '#' + f.s.key }, f.s.name), ': ', short(f.first), ` leads by ${gpText(f.gap)}`))),
+    h('section', { class: 'card' }, h('h2', {}, 'Latest drops'),
+      drops.slice(-4).reverse().map(([t, boss, item]) => {
+        const { drop } = findDrop(boss, item);
+        return h('p', {}, item, h('b', {}, drop ? ' ' + gpText(drop.gp) : ' pet'), h('small', { class: 'team ' + t }, `${TEAMS[t].name}, ${boss}`));
+      })),
+  ];
+}
+
+const ranks = (order, value, width) => h('ol', { class: 'ranks' }, order.map((t, i) => h('li', { class: t },
+  h('div', { class: 'row' }, h('span', {}, h('em', {}, i + 1), h('b', {}, TEAMS[t].name)), h('b', { class: 'big' }, value(t))),
+  h('div', { class: 'bar' }, h('i', { style: `width:${width(t) * 100}%` })))));
+const panelTop = name => h('header', { class: 'row' }, h('h2', {}, name), h('a', { href: '#', class: 'close', 'aria-label': 'Close and show the whole map' }, '×'));
+
+function spotPanel(spot, inBosses) {
+  const { total, holder } = result.spots[spot.key], order = ranked({ total, holder }), [first, second] = order, gap = total[first] - total[second];
+  return h('section', { class: 'card spot' }, panelTop(title(spot)),
+    h('p', {}, holder ? ['Held by ', team(holder)] : 'Open: nobody holds it yet'),
+    ranks(order, t => amount(spot, total[t]), t => total[t] / Math.max(1, total[first])),
+    h('p', { class: 'note' }, spot.pets ? 'Pets from any boss, duplicates included.' : 'Total GP gained from uniques.',
+      holder && (gap ? ` ${TEAMS[second].name} is ${amount(spot, gap)} behind.` : ` ${TEAMS[second].name} is level, but got there second.`)),
+    h('a', { class: 'button', href: '#' + spot.key + (inBosses ? '' : '/bosses') }, inBosses ? 'Back to Map' : spot.pets ? 'Show Pet List' : 'Show Boss List'));
+}
+function challengePanel(c) {
+  const have = kc[c.key], order = [...TEAM_KEYS].sort((x, y) => have[y] - have[x]);
+  return h('section', { class: 'card spot' }, panelTop(c.full),
+    h('p', {}, 'Tiebreaker only. Nobody holds this.'),
+    ranks(order, t => have[t] + ' KC', t => have[t] / Math.max(1, have[order[0]])),
+    h('p', { class: 'note' }, 'A full set is one Jad, one Zuk and one Sol. The most full sets wins a tie.'));
+}
+
+// ------------------------------------------------------------ a spot's bosses: the list on the left, the chosen one on the right
+let film = null;   // kept when the page redraws, so the video doesn't start over
+function model(boss) {
+  if (!boss.video) return h('div', { class: 'model none' }, icon(boss.drops[0]?.icon || petIcon(boss.pet)));
+  if (film?.boss !== boss) {
+    const v = h('video', { class: 'model', role: 'img', 'aria-label': boss.name, playsinline: true, preload: 'auto', width: 600, height: 400 });
+    v.muted = v.loop = true;
+    v.src = `assets/bosses/${boss.video}.mp4`;
+    film = { boss, v };
+  }
+  const { v } = film;
+  if (!stillOnly.matches) setTimeout(() => v.play().catch(() => {}));
+  return v;
+}
+
+function bossView(spot, id) {
+  const list = spot.pets ? BOSSES.filter((b, i) => b.pet && BOSSES.findIndex(o => o.pet === b.pet) === i).sort(byName) : BOSSES.filter(b => b.spot === spot.key);
+  const boss = list.find(b => slug(b.name) === id) || list[0];
+  const teamGp = (b, t) => b.drops.reduce((n, d) => n + countOf(result, b, d.name)[t] * d.gp, 0);
+  const sum = values => values.reduce((n, v) => n + v, 0);
+  const worth = b => spot.pets ? sum(Object.values(petCounts(result, b.pet))) : sum(TEAM_KEYS.map(t => teamGp(b, t)));
+  const line = (name, file, price, note, counts, look) => h('tr', { class: look }, h('th', { scope: 'row' }, h('div', { class: 'item' }, h('span', { class: 'slot' }, icon(file)), h('div', {}, name, note && h('small', {}, note)))), h('td', { class: 'gp' }, price),
+    TEAM_KEYS.map(t => h('td', { class: `n ${t} ${counts[t] ? '' : 'zero'}` }, counts[t],
+      testing && h('button', { 'aria-label': `Add ${name} for ${TEAMS[t].name}`, 'data-add': name + '|' + t, onclick: () => { drops.push([t, boss.name, name]); update(); } }, '+'))));
+  return h('section', { class: 'bosses' },
+    h('h2', { class: 'bosses-title' }, `${title(spot)} ${spot.pets ? 'Pets' : spot.raid ? 'Uniques' : 'Bosses'}`),
+    h('nav', { class: 'list', 'aria-label': 'Bosses' }, list.map(b => h('a', { href: `#${spot.key}/bosses/${slug(b.name)}`, 'aria-current': b === boss ? 'true' : null },
+      h('span', {}, b.name), h('span', { class: 'sum' }, worth(b) ? spot.pets ? worth(b) : gpText(worth(b)) : '-')))),
+    h('div', { class: 'page' },
+      h('header', {}, h('div', {}, h('h3', {}, boss.name),
+        h('p', {}, spot.pets ? 'Pet: ' : 'Uniques: ', h('b', {}, spot.pets ? boss.pet : boss.drops.length)),
+        !spot.pets && h('p', {}, 'Won here so far: ', h('b', {}, gpText(worth(boss))))), model(boss)),
+      h('div', { class: 'scroll' }, h('table', {},
+        h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, spot.pets ? 'Pet' : 'Drop'), h('th', { scope: 'col', class: 'gp' }, spot.pets ? '' : 'GE price'),
+          TEAM_KEYS.map(t => h('th', { scope: 'col', class: 'n' }, short(t))))),
+        h('tbody', {}, !spot.pets && boss.drops.map(d => line(d.name, d.icon, d.gp ? gpText(d.gp) : '-', d.note, countOf(result, boss, d.name))),
+          boss.pet && line(boss.pet, petIcon(boss.pet), spot.pets ? '' : 'Pet', spot.pets ? null : 'counts for Karamja', petCounts(result, boss.pet), 'pet')),
+        !spot.pets && h('tfoot', {}, h('tr', {}, h('th', { scope: 'row', colspan: 2 }, 'GP from this boss'), TEAM_KEYS.map(t => h('td', { class: 'n ' + t }, gpText(teamGp(boss, t))))))))));
+}
+
+// ------------------------------------------------------------ putting it together
+function update() { result = score(drops, kc); render(); }
+function render() {
+  const [key, page, id] = location.hash.slice(1).split('/'), spot = spotBy(key), challenge = CHALLENGES.find(c => c.key === key), inBosses = !!spot && page === 'bosses';
+  // Redrawing loses the keyboard focus and the list's scroll, so note them and put them back.
+  const on = document.activeElement, add = on?.dataset?.add, where = ['.list', '.button', '.tools'].find(c => on?.closest?.(c)), scroll = document.querySelector('.list')?.scrollTop;
+  root.replaceChildren(
+    h('header', { class: 'top' },
+      h('div', {}, h('h1', {}, h('a', { href: '#' }, EVENT.title)), h('p', {}, 'Hold the most of ten regions and four raids. Jad, Zuk and Sol break ties.')),
+      h('div', { class: 'when' }, h('span', {}, 'Day ', h('b', {}, EVENT.day), ` of ${EVENT.days}`),
+        h('span', { class: 'tools' }, testing && drops.length > DEMO_DROPS.length && h('button', { onclick: () => { drops.pop(); update(); } }, 'Undo'),
+          h('button', { class: 'toggle', 'aria-pressed': String(testing), onclick: () => { testing = !testing; render(); } }, 'Test drops')))),
+    h('main', { class: inBosses ? 'in-bosses' : null }, inBosses ? bossView(spot, id) : mapView(key),
+      h('aside', {}, spot ? spotPanel(spot, inBosses) : challenge ? challengePanel(challenge) : overview())),
+    h('footer', {}, testing && 'Testing is on: open a boss and use + to add a drop. Nothing is saved. ',
+      `Sample data. GE prices locked on ${PRICED_ON}, from the OSRS Wiki. Unofficial, non-profit fan project. Old School RuneScape art and names belong to Jagex Ltd.`));
+  document.title = (spot || challenge ? title(spot || challenge) + ' · ' : '') + EVENT.title;
+  const list = document.querySelector('.list'), current = list?.querySelector('[aria-current]');
+  if (list) { if (scroll != null) list.scrollTop = scroll; else list.scrollTop = current.offsetTop - list.offsetTop - 80; }
+  if (add) [...document.querySelectorAll('[data-add]')].find(b => b.dataset.add === add)?.focus({ preventScroll: true });
+  else if (where) (where === '.list' ? current : document.querySelector(where === '.tools' ? '.toggle' : where))?.focus({ preventScroll: true });
+}
+addEventListener('hashchange', render);
+render();
