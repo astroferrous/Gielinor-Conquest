@@ -6,8 +6,8 @@
 body { background: var(--night); color: var(--ink); font: 20px/1.2 RuneScape, Verdana, sans-serif; text-shadow: 1px 1px 0 #000; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-button, .button { font: inherit; font-weight: 700; color: #16110a; background: var(--gold); border: 0; border-radius: 7px; padding: 10px 16px; cursor: pointer; text-decoration: none; text-align: center; text-shadow: none; }
-button:hover, .button:hover { background: #ffe6a8; }
+.button { font: inherit; font-weight: 700; color: #16110a; background: var(--gold); border: 0; border-radius: 7px; padding: 10px 16px; cursor: pointer; text-decoration: none; text-align: center; text-shadow: none; }
+.button:hover { background: #ffe6a8; }
 .c { --t: #f0675f; } .a { --t: #6fabff; } .v { --t: #6cd070; } .open { --t: #bdb098; }   /* team colors for text */
 .team { color: var(--t); }
 small { display: block; color: var(--muted); font-size: 18px; }
@@ -21,9 +21,9 @@ h2 { font-size: 32px; color: var(--gold); line-height: 1; }
 h1 { font-size: 48px; color: var(--gold); line-height: 1; text-shadow: 2px 2px 0 #000; }
 h1 a { text-decoration: none; }
 .tools { display: flex; justify-content: flex-end; gap: 8px; }
-.tools button, .tools a { font-size: 16px; padding: 5px 12px; color: var(--ink); background: #2a3646; }
-.tools button:hover, .tools a:hover { background: #3a4a5f; }
-.tools [aria-pressed=true], .tools [aria-current] { background: var(--gold); color: #16110a; }
+.tools a { font-size: 16px; padding: 5px 12px; color: var(--ink); background: #2a3646; }
+.tools a:hover { background: #3a4a5f; }
+.tools [aria-current] { background: var(--gold); color: #16110a; }
 main { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 18px; align-items: start; }
 aside { display: grid; gap: 14px; }
 .card, .bosses, .map { background: var(--card); border: 2px solid var(--edge); border-radius: 10px; }
@@ -107,7 +107,6 @@ tbody tr:hover { background: #ffffff08; }
 .n { text-align: center; width: 104px; white-space: nowrap; }
 td.n { color: var(--t); font-weight: 700; }
 td.zero { color: #8a929d; font-weight: 400; }
-.n button { margin-left: 9px; padding: 0 9px 2px; border-radius: 5px; }
 .pet { background: #f3d48a0c; }
 tfoot th, tfoot td { font-weight: 700; border-top: 2px solid var(--edge); }
 
@@ -139,7 +138,6 @@ footer { color: #a39b88; font-size: 16px; margin-top: 14px; }
   .n { width: 56px; }
   th, td { padding: 5px 4px; }
   .item { gap: 8px; }
-  .n button { margin-left: 4px; padding: 0 6px 1px; }
 }
 @media (max-width: 860px) {
   main { grid-template-columns: minmax(0, 1fr); }

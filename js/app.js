@@ -1,6 +1,5 @@
 // The address says what's showing: #kourend, #kourend/bosses/yama or #rules. With no address it's the whole map.
-const drops = [...DEMO_DROPS], kc = DEMO_KC;
-let testing = false, result = score(drops, kc);
+const drops = DEMO_DROPS, kc = DEMO_KC, result = score(drops, kc);
 const root = document.getElementById('app'), stillOnly = matchMedia('(prefers-reduced-motion: reduce)');
 
 function h(tag, attrs = {}, ...kids) {
@@ -134,8 +133,7 @@ function bossView(spot, id) {
   const sum = values => values.reduce((n, v) => n + v, 0);
   const worth = b => spot.pets ? sum([b.pet, b.jar?.name].filter(Boolean).flatMap(p => Object.values(petCounts(result, p)))) : sum(TEAM_KEYS.map(t => teamGp(b, t)));
   const line = (name, file, price, note, counts, look) => h('tr', { class: look }, h('th', { scope: 'row' }, h('div', { class: 'item' }, h('span', { class: 'slot' }, icon(file)), h('div', {}, name, note && h('small', {}, note)))), h('td', { class: 'gp' }, price),
-    TEAM_KEYS.map(t => h('td', { class: `n ${t} ${counts[t] ? '' : 'zero'}` }, counts[t],
-      testing && h('button', { 'aria-label': `Add ${name} for ${TEAMS[t].name}`, 'data-add': name + '|' + t, onclick: () => { drops.push([t, boss.name, name]); update(); } }, '+'))));
+    TEAM_KEYS.map(t => h('td', { class: `n ${t} ${counts[t] ? '' : 'zero'}` }, counts[t])));
   return h('section', { class: 'bosses' },
     h('nav', { class: 'spots', 'aria-label': 'Regions and raids' }, SPOTS.map(s => h('a', { href: `#${s.key}/bosses`, class: `${result.spots[s.key].holder || 'open'} ${s.raid ? 'raid' : ''}`, title: s.full, 'aria-current': s === spot ? 'true' : null },
       h('img', { src: `assets/banners/${s.raid ? 'raid' : s.key}.png`, alt: '' }), s.name))),
@@ -170,30 +168,25 @@ const rulesView = () => h('section', { class: 'card rules' }, h('h2', {}, 'Rules
   h('a', { class: 'button', href: '#' }, 'Back to Map'));
 
 // ------------------------------------------------------------ putting it together
-function update() { result = score(drops, kc); render(); }
 function render() {
   const [key, page, id] = location.hash.slice(1).split('/'), spot = spotBy(key), challenge = CHALLENGES.find(c => c.key === key), inBosses = !!spot && page === 'bosses', inRules = key === 'rules';
   // Redrawing loses the keyboard focus and the list's scroll, so note them and put them back.
-  const on = document.activeElement, add = on?.dataset?.add, where = ['.rules-link', '.list', '.spots', '.button', '.tools'].find(c => on?.closest?.(c)), scroll = document.querySelector('.list')?.scrollTop;
+  const on = document.activeElement, where = ['.rules-link', '.list', '.spots', '.button'].find(c => on?.closest?.(c)), scroll = document.querySelector('.list')?.scrollTop;
   if (inBosses || inRules) light(null);
   root.replaceChildren(
     h('header', { class: 'top' },
       h('h1', {}, h('a', { href: '#' }, EVENT.title)),
-      h('div', { class: 'tools' }, h('a', { class: 'button rules-link', href: inRules ? '#' : '#rules', 'aria-current': inRules ? 'page' : null }, 'Rules'),
-        testing && drops.length > DEMO_DROPS.length && h('button', { onclick: () => { drops.pop(); update(); } }, 'Undo'),
-          h('button', { class: 'toggle', 'aria-pressed': String(testing), onclick: () => { testing = !testing; render(); } }, 'Test drops'))),
+      h('div', { class: 'tools' }, h('a', { class: 'button rules-link', href: inRules ? '#' : '#rules', 'aria-current': inRules ? 'page' : null }, 'Rules'))),
     h('main', { class: inBosses ? 'in-bosses' : null }, inRules ? rulesView() : inBosses ? bossView(spot, id) : mapView(key),
       h('aside', {}, spot ? spotPanel(spot, inBosses) : challenge ? challengePanel(challenge) : overview())),
-    h('footer', {}, testing && 'Testing is on: open a boss and use + to add a drop. Nothing is saved. ',
-      `Sample data. GE prices locked on ${PRICED_ON}, from the OSRS Wiki. Unofficial, non-profit fan project. Old School RuneScape art and names belong to Jagex Ltd.`));
+    h('footer', {}, `Sample data. GE prices locked on ${PRICED_ON}, from the OSRS Wiki. Unofficial, non-profit fan project. Old School RuneScape art and names belong to Jagex Ltd.`));
   document.title = (inRules ? 'Rules · ' : spot || challenge ? title(spot || challenge) + ' · ' : '') + EVENT.title;
   const list = document.querySelector('.list'), current = list?.querySelector('[aria-current]');
   if (list) { if (scroll != null) list.scrollTop = scroll; else list.scrollTop = current.offsetTop - list.offsetTop - 80; }
   // On a phone the regions are one sliding row, so bring the chosen one into it.
   const tabs = document.querySelector('.spots'), tab = tabs?.querySelector('[aria-current]');
   if (tabs) tabs.scrollLeft = tab.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - tab.offsetWidth) / 2;
-  if (add) [...document.querySelectorAll('[data-add]')].find(b => b.dataset.add === add)?.focus({ preventScroll: true });
-  else if (where) (where === '.list' ? current : where === '.spots' ? document.querySelector('.spots [aria-current]') : document.querySelector(where === '.tools' ? '.toggle' : where))?.focus({ preventScroll: true });
+  if (where) (where === '.list' ? current : where === '.spots' ? document.querySelector('.spots [aria-current]') : document.querySelector(where))?.focus({ preventScroll: true });
 }
 addEventListener('hashchange', render);
 render();
