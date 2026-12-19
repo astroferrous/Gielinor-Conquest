@@ -1,5 +1,5 @@
 // Made by tools/prices.py from tools/drops.txt. Don't edit by hand.
-const PRICED_ON = '2026-12-19';
+// GE prices from the OSRS Wiki, 2026-12-19.
 const BOSSES = [
  {
   "spot": "kourend",

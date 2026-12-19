@@ -65,6 +65,6 @@ for line in (ROOT / 'tools/drops.txt').read_text(encoding='utf-8').splitlines():
 
 stamp = datetime.date.today().isoformat()
 (ROOT / 'js/drops.js').write_text(
-    "// Made by tools/prices.py from tools/drops.txt. Don't edit by hand.\n"
-    f'const PRICED_ON = {stamp!r};\nconst BOSSES = {json.dumps(bosses, indent=1, ensure_ascii=False)};\n', encoding='utf-8')
+    f"// Made by tools/prices.py from tools/drops.txt. Don't edit by hand.\n// GE prices from the OSRS Wiki, {stamp}.\n"
+    f'const BOSSES = {json.dumps(bosses, indent=1, ensure_ascii=False)};\n', encoding='utf-8')
 print(len(bosses), 'bosses,', sum(len(b['drops']) for b in bosses), 'drops, priced', stamp)

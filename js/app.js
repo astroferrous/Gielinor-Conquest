@@ -141,9 +141,7 @@ function bossView(spot, id) {
     h('nav', { class: 'list', 'aria-label': 'Bosses' }, list.map(b => h('a', { href: `#${spot.key}/bosses/${slug(b.name)}`, 'aria-current': b === boss ? 'true' : null },
       h('span', {}, b.name), h('span', { class: 'sum' }, worth(b) ? spot.pets ? worth(b) : gpText(worth(b)) : '-')))),
     h('div', { class: 'page' },
-      h('header', {}, h('div', {}, h('h3', {}, boss.name),
-        h('p', {}, spot.pets ? 'Counts as pets: ' : 'Uniques: ', h('b', {}, spot.pets ? [boss.pet, boss.jar?.name].filter(Boolean).join(', ') : boss.drops.length)),
-        !spot.pets && h('p', {}, 'Won here so far: ', h('b', {}, gpText(worth(boss))))), model(boss)),
+      h('header', {}, h('h3', {}, boss.name), model(boss)),
       h('div', { class: 'scroll' }, h('table', {},
         h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, spot.pets ? 'Pet or jar' : 'Drop'), h('th', { scope: 'col', class: 'gp' }, spot.pets ? '' : 'GE price'),
           TEAM_KEYS.map(t => h('th', { scope: 'col', class: 'n' }, short(t))))),
@@ -179,7 +177,7 @@ function render() {
       h('div', { class: 'tools' }, h('a', { class: 'button rules-link', href: inRules ? '#' : '#rules', 'aria-current': inRules ? 'page' : null }, 'Rules'))),
     h('main', { class: inBosses ? 'in-bosses' : null }, inRules ? rulesView() : inBosses ? bossView(spot, id) : mapView(key),
       h('aside', {}, spot ? spotPanel(spot, inBosses) : challenge ? challengePanel(challenge) : overview())),
-    h('footer', {}, `Sample data. GE prices locked on ${PRICED_ON}, from the OSRS Wiki. Unofficial, non-profit fan project. Old School RuneScape art and names belong to Jagex Ltd.`));
+    h('footer', {}, 'Unofficial, non-profit fan project. Old School RuneScape art and names belong to Jagex Ltd.'));
   document.title = (inRules ? 'Rules · ' : spot || challenge ? title(spot || challenge) + ' · ' : '') + EVENT.title;
   const list = document.querySelector('.list'), current = list?.querySelector('[aria-current]');
   if (list) { if (scroll != null) list.scrollTop = scroll; else list.scrollTop = current.offsetTop - list.offsetTop - 80; }
