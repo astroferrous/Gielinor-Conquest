@@ -1,4 +1,5 @@
 # Spot | Boss | video | pet | drops, separated by ;
+# Jars count as pets, for Karamja, so they have no price.
 # Untradeable drops are priced from the tradeable item they make: "Part = Item", "Part = Item - 3 x Material" to take off
 # the other ingredients, and "/ 4" at the end when four parts share it. "Part = ?" makes nothing tradeable, so it has no price.
 kourend | Alchemical Hydra | alchemical-hydra | Ikkle Hydra | Hydra's claw; Hydra leather; Hydra's eye = Brimstone ring / 3; Hydra's fang = Brimstone ring / 3; Hydra's heart = Brimstone ring / 3; Hydra tail; Jar of chemicals
@@ -40,7 +41,7 @@ wilderness | Vet'ion and Calvar'ion | vetion-and-calvarion | Vet'ion Jr. | Voidw
 wilderness | Chaos Elemental | chaos-elemental | Pet chaos elemental | Dragon pickaxe; Dragon 2h sword
 wilderness | King Black Dragon | king-black-dragon | Prince Black Dragon | Draconic visage; Dragon pickaxe
 morytania | Nightmare and Phosani's | phosanis-nightmare | Little Nightmare | Inquisitor's great helm; Inquisitor's hauberk; Inquisitor's plateskirt; Inquisitor's mace; Nightmare staff; Eldritch orb; Harmonised orb; Volatile orb; Jar of dreams
-morytania | Araxxor | araxxor | Nid | Noxious pommel = Noxious halberd / 3; Noxious point = Noxious halberd / 3; Noxious blade = Noxious halberd / 3; Araxyte fang = Etched araxyte fang; Jar of Venom = ?
+morytania | Araxxor | araxxor | Nid | Noxious pommel = Noxious halberd / 3; Noxious point = Noxious halberd / 3; Noxious blade = Noxious halberd / 3; Araxyte fang = Etched araxyte fang; Jar of Venom
 morytania | Barrows | barrows |  | Ahrim's hood; Ahrim's robetop; Ahrim's robeskirt; Ahrim's staff; Dharok's helm; Dharok's platebody; Dharok's platelegs; Dharok's greataxe; Guthan's helm; Guthan's platebody; Guthan's chainskirt; Guthan's warspear; Karil's coif; Karil's leathertop; Karil's leatherskirt; Karil's crossbow; Torag's helm; Torag's platebody; Torag's platelegs; Torag's hammers; Verac's helm; Verac's brassard; Verac's plateskirt; Verac's flail
 morytania | Grotesque Guardians | grotesque-guardians | Noon | Black tourmaline core; Granite hammer; Granite ring; Granite gloves; Jar of stone
 morytania | Maggot King | maggot-king | Maggot marquess | Crimson kisten; Elder venator fang = Etched elder venator fang
@@ -64,7 +65,7 @@ wilderness | Scorpia | scorpia | Scorpia's offspring | Odium shard 3; Maledictio
 wilderness | Chaos Fanatic | chaos-fanatic | Pet chaos elemental | Odium shard 1; Malediction shard 1
 wilderness | Crazy Archaeologist | crazy-archaeologist |  | Odium shard 2; Malediction shard 2; Fedora
 desert | Tempoross | tempoross | Tiny tempor | Dragon harpoon; Tome of water (empty); Fish barrel = ?; Tackle box = ?
-pets | Mad Angel | mad-angel | Aggy |
-pets | Shellbane Gryphon | shellbane-gryphon | Gull |
+pets | Mad Angel | mad-angel | Aggy | Jar of Light
+pets | Shellbane Gryphon | shellbane-gryphon | Gull | Jar of Feathers
 pets | TzTok-Jad | tztok-jad | TzRek-Jad |
 pets | TzKal-Zuk | tzkal-zuk | Jal-Nib-Rek |

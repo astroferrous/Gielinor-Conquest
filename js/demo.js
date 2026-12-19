@@ -1,4 +1,4 @@
-// Made-up drops for trying the site, oldest first: [team, boss, drop or pet].
+// Made-up drops for trying the site, oldest first: [team, boss, drop, pet or jar].
 const DEMO_DROPS = [
   ['v', 'Alchemical Hydra', 'Hydra leather'], ['a', 'Sarachnis', 'Sarachnis cudgel'], ['c', 'Alchemical Hydra', "Hydra's claw"],
   ['c', 'Zulrah', 'Tanzanite fang'], ['v', 'Zulrah', 'Magic fang'], ['a', 'Corrupted Gauntlet', 'Enhanced crystal weapon seed'],
@@ -16,6 +16,6 @@ const DEMO_DROPS = [
   ['c', 'Tombs of Amascut', 'Lightbearer'], ['a', 'Tombs of Amascut', "Osmumten's fang"],
   ['v', 'The Fractured Archive', 'Rondache'], ['c', 'The Fractured Archive', 'Horn of Bran'],
   ['c', 'Cerberus', 'Hellpuppy'], ['a', 'Vorkath', 'Vorki'], ['a', 'Zulrah', 'Pet Snakeling'], ['v', 'Araxxor', 'Nid'],
-  ['a', 'TzTok-Jad', 'TzRek-Jad'], ['c', 'Giant Mole', 'Baby Mole'], ['a', 'Kraken', 'Pet Kraken'],
+  ['a', 'TzTok-Jad', 'TzRek-Jad'], ['c', 'Giant Mole', 'Baby Mole'], ['a', 'Kraken', 'Pet Kraken'], ['v', 'Skotizo', 'Jar of Darkness'],
 ];
 const DEMO_KC = { jad: { c: 4, a: 9, v: 4 }, zuk: { c: 3, a: 2, v: 1 }, sol: { c: 1, a: 2, v: 3 } };

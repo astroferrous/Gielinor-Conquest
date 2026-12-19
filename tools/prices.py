@@ -46,10 +46,13 @@ for line in (ROOT / 'tools/drops.txt').read_text(encoding='utf-8').splitlines():
     if not line.strip() or line[0] == '#':
         continue
     spot, boss, video, pet, drops = [c.strip() for c in line.split('|')]
-    out = []
+    out, jar = [], None
     for d in filter(None, (x.strip() for x in drops.split(';'))):
         name, _, ref = (p.strip() for p in d.partition('='))
-        if ref == '?':
+        if name.startswith('Jar of '):   # counts as a pet
+            item = items.get(name.lower(), {'name': name, 'icon': name + '.png'})
+            jar = {'name': item['name'], 'icon': item['icon']}
+        elif ref == '?':
             out.append({'name': name, 'icon': name + '.png', 'gp': 0, 'note': 'no GE price'})
         elif ref:
             value, note = worth(ref)
@@ -58,7 +61,7 @@ for line in (ROOT / 'tools/drops.txt').read_text(encoding='utf-8').splitlines():
             item = items[name.lower()]
             out.append({'name': item['name'], 'icon': item['icon'], 'gp': price(name)})
     out.sort(key=lambda d: -d['gp'])
-    bosses.append({'spot': spot, 'name': boss, 'video': video, 'pet': pet, 'drops': out})
+    bosses.append({'spot': spot, 'name': boss, 'video': video, 'pet': pet, 'jar': jar, 'drops': out})
 
 stamp = datetime.date.today().isoformat()
 (ROOT / 'js/drops.js').write_text(

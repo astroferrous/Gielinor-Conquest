@@ -6,7 +6,7 @@ A clan event for Old School RuneScape: teams fight over a map of Gielinor with t
 
 - There are 14 spots to hold: ten regions and four raids. The team holding the most at the end wins.
 - A region goes to the team with the highest total GP from its bosses' uniques. A raid goes to the team with the highest total from that raid.
-- Karamja goes to the team with the most pets from any boss, duplicates included.
+- Karamja goes to the team with the most pets from any boss, duplicates included. Jars count as pets.
 - To take a spot, a team has to beat the holder, not just match them.
 - If teams tie on spots, the most full sets wins. A full set is one Jad, one Zuk and one Sol. After that, it's total GP.
 

@@ -1,4 +1,4 @@
-// The address says what's showing: #kourend, or #kourend/bosses/yama. With no address it's the whole map.
+// The address says what's showing: #kourend, #kourend/bosses/yama or #rules. With no address it's the whole map.
 const drops = [...DEMO_DROPS], kc = DEMO_KC;
 let testing = false, result = score(drops, kc);
 const root = document.getElementById('app'), stillOnly = matchMedia('(prefers-reduced-motion: reduce)');
@@ -84,8 +84,8 @@ function overview() {
       fights.map(f => h('p', {}, h('a', { href: '#' + f.s.key }, f.s.name), ': ', short(f.first), ` leads by ${gpText(f.gap)}`))),
     h('section', { class: 'card' }, h('h2', {}, 'Latest drops'),
       drops.slice(-4).reverse().map(([t, boss, item]) => {
-        const { drop } = findDrop(boss, item);
-        return h('p', {}, item, h('b', {}, drop ? ' ' + gpText(drop.gp) : ' pet'), h('small', { class: 'team ' + t }, `${TEAMS[t].name}, ${boss}`));
+        const { boss: from, drop } = findDrop(boss, item);
+        return h('p', {}, item, h('b', {}, drop ? ' ' + gpText(drop.gp) : item === from.pet ? ' pet' : ''), h('small', { class: 'team ' + t }, `${TEAMS[t].name}, ${boss}`));
       })),
   ];
 }
@@ -100,7 +100,7 @@ function spotPanel(spot, inBosses) {
   return h('section', { class: 'card spot' }, panelTop(title(spot)),
     h('p', {}, holder ? ['Held by ', team(holder)] : 'Open: nobody holds it yet'),
     ranks(order, t => amount(spot, total[t]), t => total[t] / Math.max(1, total[first])),
-    h('p', { class: 'note' }, spot.pets ? 'Pets from any boss, duplicates included.' : 'Total GP gained from uniques.',
+    h('p', { class: 'note' }, spot.pets ? 'Pets and jars from any boss, duplicates included.' : 'Total GP gained from uniques.',
       holder && (gap ? ` ${TEAMS[second].name} is ${amount(spot, gap)} behind.` : ` ${TEAMS[second].name} is level, but got there second.`)),
     h('a', { class: 'button', href: '#' + spot.key + (inBosses ? '' : '/bosses') }, inBosses ? 'Back to Map' : spot.pets ? 'View Pet List' : 'View Boss List'));
 }
@@ -132,45 +132,61 @@ function bossView(spot, id) {
   const boss = list.find(b => slug(b.name) === id) || list[0];
   const teamGp = (b, t) => b.drops.reduce((n, d) => n + countOf(result, b, d.name)[t] * d.gp, 0);
   const sum = values => values.reduce((n, v) => n + v, 0);
-  const worth = b => spot.pets ? sum(Object.values(petCounts(result, b.pet))) : sum(TEAM_KEYS.map(t => teamGp(b, t)));
+  const worth = b => spot.pets ? sum([b.pet, b.jar?.name].filter(Boolean).flatMap(p => Object.values(petCounts(result, p)))) : sum(TEAM_KEYS.map(t => teamGp(b, t)));
   const line = (name, file, price, note, counts, look) => h('tr', { class: look }, h('th', { scope: 'row' }, h('div', { class: 'item' }, h('span', { class: 'slot' }, icon(file)), h('div', {}, name, note && h('small', {}, note)))), h('td', { class: 'gp' }, price),
     TEAM_KEYS.map(t => h('td', { class: `n ${t} ${counts[t] ? '' : 'zero'}` }, counts[t],
       testing && h('button', { 'aria-label': `Add ${name} for ${TEAMS[t].name}`, 'data-add': name + '|' + t, onclick: () => { drops.push([t, boss.name, name]); update(); } }, '+'))));
   return h('section', { class: 'bosses' },
     h('nav', { class: 'spots', 'aria-label': 'Regions and raids' }, SPOTS.map(s => h('a', { href: `#${s.key}/bosses`, class: `${result.spots[s.key].holder || 'open'} ${s.raid ? 'raid' : ''}`, title: s.full, 'aria-current': s === spot ? 'true' : null },
       h('img', { src: `assets/banners/${s.raid ? 'raid' : s.key}.png`, alt: '' }), s.name))),
-    h('h2', { class: 'bosses-title' }, `${title(spot)} ${spot.pets ? 'Pets' : spot.raid ? 'Uniques' : 'Bosses'}`),
+    h('h2', { class: 'bosses-title' }, `${title(spot)} ${spot.pets ? 'Pets and Jars' : spot.raid ? 'Uniques' : 'Bosses'}`),
     h('nav', { class: 'list', 'aria-label': 'Bosses' }, list.map(b => h('a', { href: `#${spot.key}/bosses/${slug(b.name)}`, 'aria-current': b === boss ? 'true' : null },
       h('span', {}, b.name), h('span', { class: 'sum' }, worth(b) ? spot.pets ? worth(b) : gpText(worth(b)) : '-')))),
     h('div', { class: 'page' },
       h('header', {}, h('div', {}, h('h3', {}, boss.name),
-        h('p', {}, spot.pets ? 'Pet: ' : 'Uniques: ', h('b', {}, spot.pets ? boss.pet : boss.drops.length)),
+        h('p', {}, spot.pets ? 'Counts as pets: ' : 'Uniques: ', h('b', {}, spot.pets ? [boss.pet, boss.jar?.name].filter(Boolean).join(', ') : boss.drops.length)),
         !spot.pets && h('p', {}, 'Won here so far: ', h('b', {}, gpText(worth(boss))))), model(boss)),
       h('div', { class: 'scroll' }, h('table', {},
-        h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, spot.pets ? 'Pet' : 'Drop'), h('th', { scope: 'col', class: 'gp' }, spot.pets ? '' : 'GE price'),
+        h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, spot.pets ? 'Pet or jar' : 'Drop'), h('th', { scope: 'col', class: 'gp' }, spot.pets ? '' : 'GE price'),
           TEAM_KEYS.map(t => h('th', { scope: 'col', class: 'n' }, short(t))))),
         h('tbody', {}, !spot.pets && boss.drops.map(d => line(d.name, d.icon, d.gp ? gpText(d.gp) : '-', d.note, countOf(result, boss, d.name))),
-          boss.pet && line(boss.pet, petIcon(boss.pet), spot.pets ? '' : 'Pet', spot.pets ? null : 'counts for Karamja', petCounts(result, boss.pet), 'pet')),
+          boss.pet && line(boss.pet, petIcon(boss.pet), spot.pets ? '' : 'Pet', spot.pets ? null : 'counts for Karamja', petCounts(result, boss.pet), 'pet'),
+          boss.jar && line(boss.jar.name, boss.jar.icon, spot.pets ? '' : 'Jar', spot.pets ? null : 'counts for Karamja', petCounts(result, boss.jar.name), 'pet')),
         !spot.pets && h('tfoot', {}, h('tr', {}, h('th', { scope: 'row', colspan: 2 }, 'GP from this boss'), TEAM_KEYS.map(t => h('td', { class: 'n ' + t }, gpText(teamGp(boss, t))))))))));
 }
+
+// ------------------------------------------------------------ the rules, as simply as possible
+const RULES = [
+  ['asgarnia.png', 'Kill bosses', 'Get unique drops for your team.'],
+  ['wilderness.png', 'Take regions and raids', 'Each one goes to the team with the most GP from its bosses.'],
+  ['karamja.png', 'Karamja is for pets', 'The team with the most pets holds it. Jars count as pets.'],
+  ['raid.png', 'Steal from other teams', 'Get more than the team holding it, and it becomes yours.'],
+  ['varlamore.png', 'Hold the most to win', `There are ${SPOTS.length} to take: ten regions and four raids.`],
+];
+const rulesView = () => h('section', { class: 'card rules' }, h('h2', {}, 'Rules'),
+  h('ol', {}, RULES.map(([art, name, text]) => h('li', {}, h('img', { src: 'assets/banners/' + art, alt: '' }), h('div', {}, h('h3', {}, name), h('p', {}, text))))),
+  h('div', { class: 'tied' }, h('h3', {}, 'What if teams tie?'), h('p', {}, 'Beat Jad, Zuk and Sol. One of each makes a set, and the most sets wins.'),
+    h('div', { class: 'capes' }, CHALLENGES.map(c => h('span', {}, h('img', { src: 'assets/banners/' + c.art, alt: '' }), c.name)))),
+  h('a', { class: 'button', href: '#' }, 'Back to Map'));
 
 // ------------------------------------------------------------ putting it together
 function update() { result = score(drops, kc); render(); }
 function render() {
-  const [key, page, id] = location.hash.slice(1).split('/'), spot = spotBy(key), challenge = CHALLENGES.find(c => c.key === key), inBosses = !!spot && page === 'bosses';
+  const [key, page, id] = location.hash.slice(1).split('/'), spot = spotBy(key), challenge = CHALLENGES.find(c => c.key === key), inBosses = !!spot && page === 'bosses', inRules = key === 'rules';
   // Redrawing loses the keyboard focus and the list's scroll, so note them and put them back.
-  const on = document.activeElement, add = on?.dataset?.add, where = ['.list', '.spots', '.button', '.tools'].find(c => on?.closest?.(c)), scroll = document.querySelector('.list')?.scrollTop;
-  if (inBosses) light(null);
+  const on = document.activeElement, add = on?.dataset?.add, where = ['.rules-link', '.list', '.spots', '.button', '.tools'].find(c => on?.closest?.(c)), scroll = document.querySelector('.list')?.scrollTop;
+  if (inBosses || inRules) light(null);
   root.replaceChildren(
     h('header', { class: 'top' },
       h('h1', {}, h('a', { href: '#' }, EVENT.title)),
-      h('div', { class: 'tools' }, testing && drops.length > DEMO_DROPS.length && h('button', { onclick: () => { drops.pop(); update(); } }, 'Undo'),
+      h('div', { class: 'tools' }, h('a', { class: 'button rules-link', href: inRules ? '#' : '#rules', 'aria-current': inRules ? 'page' : null }, 'Rules'),
+        testing && drops.length > DEMO_DROPS.length && h('button', { onclick: () => { drops.pop(); update(); } }, 'Undo'),
           h('button', { class: 'toggle', 'aria-pressed': String(testing), onclick: () => { testing = !testing; render(); } }, 'Test drops'))),
-    h('main', { class: inBosses ? 'in-bosses' : null }, inBosses ? bossView(spot, id) : mapView(key),
+    h('main', { class: inBosses ? 'in-bosses' : null }, inRules ? rulesView() : inBosses ? bossView(spot, id) : mapView(key),
       h('aside', {}, spot ? spotPanel(spot, inBosses) : challenge ? challengePanel(challenge) : overview())),
     h('footer', {}, testing && 'Testing is on: open a boss and use + to add a drop. Nothing is saved. ',
       `Sample data. GE prices locked on ${PRICED_ON}, from the OSRS Wiki. Unofficial, non-profit fan project. Old School RuneScape art and names belong to Jagex Ltd.`));
-  document.title = (spot || challenge ? title(spot || challenge) + ' · ' : '') + EVENT.title;
+  document.title = (inRules ? 'Rules · ' : spot || challenge ? title(spot || challenge) + ' · ' : '') + EVENT.title;
   const list = document.querySelector('.list'), current = list?.querySelector('[aria-current]');
   if (list) { if (scroll != null) list.scrollTop = scroll; else list.scrollTop = current.offsetTop - list.offsetTop - 80; }
   // On a phone the regions are one sliding row, so bring the chosen one into it.
